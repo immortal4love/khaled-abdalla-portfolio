@@ -102,6 +102,60 @@ const copy = {
   },
 };
 
+const tourDetails = {
+  en: [
+    {
+      overview: "A full-day introduction to the Giza Plateau and the story of ancient Egypt, followed by a guided visit to the Grand Egyptian Museum. The order and pace can be adjusted to site conditions and your interests.",
+      highlights: ["The Great Pyramid of Khufu and the Giza pyramid landscape", "The panoramic viewpoint for memorable photos", "The Great Sphinx and the Valley Temple", "The Grand Egyptian Museum and its major highlights"],
+      schedule: [["09:00", "Pickup from your hotel in Cairo or Giza."], ["09:30", "Arrive at the Giza Plateau. Introduction to the three pyramids and the history of the Old Kingdom."], ["10:00", "Explore the pyramid area and learn about the builders, construction theories and royal funerary beliefs."], ["11:15", "Panoramic viewpoint: time for photographs and an overview of the Giza landscape."], ["11:45", "Visit the Great Sphinx and the Valley Temple; discover their connection with King Khafre."], ["12:45", "Lunch break (meal not included unless agreed in advance)."], ["13:45", "Transfer to the Grand Egyptian Museum."], ["14:00–16:30", "Guided museum visit, exploring selected masterpieces and the story of ancient Egyptian civilization."], ["17:00", "End of the tour and drop-off."]],
+    },
+    {
+      overview: "Discover the layers of Cairo’s religious and architectural heritage, from the early Islamic city of Fustat and the Coptic landmarks of Old Cairo to the medieval Citadel overlooking the city.",
+      highlights: ["Mosque of Amr ibn al-As in Fustat", "The Hanging Church", "Ben Ezra Synagogue", "Saladin Citadel and the Mosque of Muhammad Ali"],
+      schedule: [["09:00", "Pickup from your hotel."], ["09:30", "Visit the Mosque of Amr ibn al-As, one of the most important early Islamic landmarks in Egypt."], ["10:30", "Explore the Coptic quarter and the Hanging Church, with an introduction to the history of Egypt’s Christian community."], ["11:30", "Visit Ben Ezra Synagogue and learn about the Jewish heritage of Old Cairo."], ["12:30", "Lunch break (meal not included unless agreed in advance)."], ["13:30", "Transfer to Saladin Citadel and explore its historic complex."], ["14:15", "Visit the Mosque of Muhammad Ali and enjoy the panoramic views over Cairo."], ["16:30", "Begin the return transfer."], ["17:00", "End of the tour and drop-off, subject to traffic."]],
+    },
+    {
+      overview: "A full-day journey from Cairo to Alexandria, Egypt’s celebrated Mediterranean city. Explore its ancient underground tombs, modern library and historic sea-facing citadel.",
+      highlights: ["Catacombs of Kom El Shoqafa", "Bibliotheca Alexandrina", "Qaitbay Citadel and the Mediterranean waterfront"],
+      schedule: [["07:00", "Depart from your hotel in Cairo for Alexandria."], ["10:00", "Arrive in Alexandria and visit the Catacombs of Kom El Shoqafa, an extraordinary blend of Egyptian, Greek and Roman artistic traditions."], ["11:30", "Visit Bibliotheca Alexandrina and discover its role as a modern cultural landmark inspired by the ancient Library of Alexandria."], ["13:00", "Lunch break (meal not included unless agreed in advance)."], ["14:15", "Explore Qaitbay Citadel, built on the historic site associated with the ancient Lighthouse of Alexandria."], ["16:00", "Enjoy time by the Mediterranean waterfront and begin moving towards the departure point."], ["17:00", "Depart Alexandria for Cairo. Arrival in Cairo is expected around 20:00, depending on traffic and road conditions."]],
+    },
+  ],
+  ar: [
+    {
+      overview: "يوم كامل لاكتشاف هضبة الجيزة وحكاية الحضارة المصرية القديمة، ثم زيارة المتحف المصري الكبير مع شرح لأهم مقتنياته. يمكن تعديل ترتيب الزيارة وسرعتها حسب ظروف الموقع واهتماماتك.",
+      highlights: ["الهرم الأكبر للملك خوفو ومشهد أهرامات الجيزة", "منطقة التصوير البانورامي", "تمثال أبو الهول ومعبد الوادي", "المتحف المصري الكبير وأبرز القطع الأثرية"],
+      schedule: [["09:00", "التحرك من الفندق في القاهرة أو الجيزة."], ["09:30", "الوصول إلى هضبة الجيزة ومقدمة عن الأهرامات الثلاثة وتاريخ الدولة القديمة."], ["10:00", "استكشاف منطقة الأهرامات والتعرف على بنائها والملوك والمعتقدات الجنائزية."], ["11:15", "التوقف عند نقطة التصوير البانورامي لالتقاط الصور ومشاهدة الأهرامات من أعلى."], ["11:45", "زيارة أبو الهول ومعبد الوادي والتعرف على ارتباطهما بالملك خفرع."], ["12:45", "استراحة للغداء (غير شامل إلا إذا تم الاتفاق مسبقاً)."], ["13:45", "الانتقال إلى المتحف المصري الكبير."], ["14:00–16:30", "جولة إرشادية داخل المتحف للتعرف على مجموعة مختارة من روائعه وتاريخ الحضارة المصرية."], ["17:00", "نهاية الجولة والعودة إلى الفندق."]],
+    },
+    {
+      overview: "رحلة لاكتشاف طبقات التراث الديني والمعماري في القاهرة؛ من الفسطاط وبدايات التاريخ الإسلامي، إلى معالم القاهرة القبطية، ثم قلعة صلاح الدين المطلة على المدينة.",
+      highlights: ["جامع عمرو بن العاص بالفسطاط", "الكنيسة المعلقة", "كنيس بن عزرا", "قلعة صلاح الدين ومسجد محمد علي"],
+      schedule: [["09:00", "التحرك من الفندق."], ["09:30", "زيارة جامع عمرو بن العاص والتعرف على مكانته في بدايات التاريخ الإسلامي في مصر."], ["10:30", "زيارة منطقة مصر القديمة والكنيسة المعلقة، مع شرح تاريخ الوجود القبطي في مصر."], ["11:30", "زيارة كنيس بن عزرا والتعرف على جانب من التراث اليهودي في القاهرة القديمة."], ["12:30", "استراحة للغداء (غير شامل إلا إذا تم الاتفاق مسبقاً)."], ["13:30", "الانتقال إلى قلعة صلاح الدين واستكشاف مجمعها التاريخي."], ["14:15", "زيارة مسجد محمد علي والاستمتاع بالإطلالة البانورامية على القاهرة."], ["16:30", "بدء رحلة العودة."], ["17:00", "نهاية الجولة والعودة إلى الفندق، وفقاً لحالة المرور."]],
+    },
+    {
+      overview: "رحلة يوم كامل من القاهرة إلى الإسكندرية، عروس البحر المتوسط. نكتشف سراديبها الأثرية، ومكتبتها الحديثة، وقلعتها التاريخية المطلة على البحر.",
+      highlights: ["سراديب كوم الشقافة", "مكتبة الإسكندرية", "قلعة قايتباي والكورنيش"],
+      schedule: [["07:00", "التحرك من الفندق في القاهرة إلى الإسكندرية."], ["10:00", "الوصول وزيارة سراديب كوم الشقافة، أحد أهم المواقع التي تجمع بين الفنون المصرية واليونانية والرومانية."], ["11:30", "زيارة مكتبة الإسكندرية والتعرف على دورها الثقافي الحديث وصلتها برمز المكتبة القديمة."], ["13:00", "استراحة للغداء (غير شامل إلا إذا تم الاتفاق مسبقاً)."], ["14:15", "زيارة قلعة قايتباي، التي شُيدت في الموقع التاريخي المرتبط بمنارة الإسكندرية القديمة."], ["16:00", "وقت للاستمتاع بمنظر البحر المتوسط والتوجه إلى نقطة الانطلاق."], ["17:00", "مغادرة الإسكندرية والعودة إلى القاهرة. الوصول المتوقع حوالي 20:00 حسب المرور وحالة الطريق."]],
+    },
+  ],
+  tr: [
+    {
+      overview: "Gize Platosu’nu ve Antik Mısır’ın hikâyesini keşfedeceğiniz, ardından Büyük Mısır Müzesi’nde seçkin eserleri tanıyacağınız tam günlük bir gezi. Sıralama ve tempo, saha koşullarına ve ilgi alanlarınıza göre uyarlanabilir.",
+      highlights: ["Khufu’nun Büyük Piramidi ve Gize piramitleri", "Panoramik fotoğraf noktası", "Büyük Sfenks ve Vadi Tapınağı", "Büyük Mısır Müzesi’nin önemli eserleri"],
+      schedule: [["09:00", "Kahire veya Gize’deki otelinizden hareket."], ["09:30", "Gize Platosu’na varış; üç piramit ve Eski Krallık dönemi hakkında giriş."], ["10:00", "Piramitler bölgesini keşif; inşa yöntemleri, krallar ve cenaze inançları hakkında anlatım."], ["11:15", "Panoramik seyir noktasında fotoğraf molası."], ["11:45", "Büyük Sfenks ve Vadi Tapınağı ziyareti; Kral Kefren ile bağlantıları."], ["12:45", "Öğle yemeği molası (önceden anlaşılmadıkça fiyata dahil değildir)."], ["13:45", "Büyük Mısır Müzesi’ne transfer."], ["14:00–16:30", "Müzede rehberli gezi; seçilmiş başyapıtlar ve Antik Mısır uygarlığının öyküsü."], ["17:00", "Turun sona ermesi ve otele dönüş."]],
+    },
+    {
+      overview: "Kahire’nin dini ve mimari mirasını katman katman keşfedin: Fustat’taki erken dönem İslam mirasından Eski Kahire’nin Kıpti eserlerine ve şehre hâkim Selahaddin Eyyubi Kalesi’ne.",
+      highlights: ["Fustat’taki Amr İbnü’l-Âs Camii", "Asılı Kilise", "Ben Ezra Sinagogu", "Selahaddin Eyyubi Kalesi ve Muhammed Ali Camii"],
+      schedule: [["09:00", "Otelinizden hareket."], ["09:30", "Amr İbnü’l-Âs Camii ziyareti; Mısır’daki erken İslam tarihindeki önemi."], ["10:30", "Eski Kahire’de Asılı Kilise ziyareti ve Mısır’daki Kıpti mirasına giriş."], ["11:30", "Ben Ezra Sinagogu ziyareti ve Eski Kahire’nin Yahudi mirası hakkında bilgi."], ["12:30", "Öğle yemeği molası (önceden anlaşılmadıkça fiyata dahil değildir)."], ["13:30", "Selahaddin Eyyubi Kalesi’ne transfer ve tarihi kompleksin keşfi."], ["14:15", "Muhammed Ali Camii ziyareti ve Kahire manzarasının keyfi."], ["16:30", "Dönüş yolculuğuna başlama."], ["17:00", "Trafik durumuna bağlı olarak turun sona ermesi ve otele dönüş."]],
+    },
+    {
+      overview: "Kahire’den Akdeniz kıyısındaki İskenderiye’ye tam günlük gezi. Antik yeraltı mezarlarını, modern kütüphaneyi ve denize bakan tarihi kaleyi keşfedin.",
+      highlights: ["Kom el-Şukafa Yeraltı Mezarları", "İskenderiye Kütüphanesi", "Kayıtbay Kalesi ve Akdeniz sahili"],
+      schedule: [["07:00", "Kahire’deki otelinizden İskenderiye’ye hareket."], ["10:00", "İskenderiye’ye varış ve Mısır, Yunan ve Roma sanatını bir araya getiren Kom el-Şukafa Yeraltı Mezarları ziyareti."], ["11:30", "İskenderiye Kütüphanesi ziyareti; modern kültürel rolü ve antik kütüphaneyle sembolik bağı."], ["13:00", "Öğle yemeği molası (önceden anlaşılmadıkça fiyata dahil değildir)."], ["14:15", "Antik İskenderiye Feneri’nin bulunduğu tarihi alanla ilişkilendirilen Kayıtbay Kalesi ziyareti."], ["16:00", "Akdeniz kıyısında kısa serbest zaman ve dönüş noktasına geçiş."], ["17:00", "İskenderiye’den Kahire’ye dönüş. Trafik ve yol koşullarına bağlı olarak Kahire’ye varış yaklaşık 20:00."]],
+    },
+  ],
+};
+
 function Mark() {
   return (
     <svg viewBox="0 0 52 52" aria-hidden="true" className="brand-mark">
@@ -117,6 +171,7 @@ function Index() {
   const [lang, setLang] = useState<Lang>("en");
   const [menuOpen, setMenuOpen] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [expandedTour, setExpandedTour] = useState<number | null>(null);
   const t = copy[lang];
   const rtl = lang === "ar";
 
@@ -184,9 +239,26 @@ function Index() {
       <section className="journeys-section section-pad" id="journeys">
         <div className="section-heading reveal"><div><p className="eyebrow">02 / {t.journeyLabel}</p><h2>{t.journeyTitle}</h2></div><p>{t.journeyText}</p></div>
         <div className="journey-grid">
-          <article className="journey-card reveal"><div className="journey-art"><img className="journey-photo" loading="lazy" decoding="async" src="/images/gem-facade.jpg" alt="The Grand Egyptian Museum beside the Giza Pyramids" /><span className="card-number">01</span></div><div className="journey-info"><div><h3>{t.cairo}</h3><p>{t.cairoDesc}</p></div><a href="#contact" aria-label={t.cairo}><ArrowUpRight/></a></div></article>
-          <article className="journey-card reveal"><div className="journey-art"><img className="journey-photo" loading="lazy" decoding="async" src="/images/old-cairo-street.jpg" alt="Historic Cairo, representing the Citadel and Old Cairo heritage sites" /><span className="card-number">02</span></div><div className="journey-info"><div><h3>{t.islamic}</h3><p>{t.islamicDesc}</p></div><a href="#contact" aria-label={t.islamic}><ArrowUpRight/></a></div></article>
-          <article className="journey-card reveal"><div className="journey-art"><img className="journey-photo" loading="lazy" decoding="async" src="/images/alexandria-coast.svg" alt="Illustration of Qaitbay Citadel on the Mediterranean coast of Alexandria" /><span className="card-number">03</span></div><div className="journey-info"><div><h3>{t.luxor}</h3><p>{t.luxorDesc}</p></div><a href="#contact" aria-label={t.luxor}><ArrowUpRight/></a></div></article>
+          {[
+            { title: t.cairo, desc: t.cairoDesc, image: "/images/gem-facade.jpg", alt: "The Grand Egyptian Museum beside the Giza Pyramids" },
+            { title: t.islamic, desc: t.islamicDesc, image: "/images/old-cairo-street.jpg", alt: "Historic Cairo and its heritage sites" },
+            { title: t.luxor, desc: t.luxorDesc, image: "/images/alexandria-coast.svg", alt: "Qaitbay Citadel on the Mediterranean coast of Alexandria" },
+          ].map((tour, index) => {
+            const details = tourDetails[lang][index];
+            const expanded = expandedTour === index;
+            return <article className="journey-card reveal" key={tour.title}>
+              <div className="journey-art"><img className="journey-photo" loading="lazy" decoding="async" src={tour.image} alt={tour.alt} /><span className="card-number">0{index + 1}</span></div>
+              <div className="journey-info"><div><h3>{tour.title}</h3><p>{tour.desc}</p></div><a href="#contact" aria-label={tour.title}><ArrowUpRight/></a></div>
+              <button className="tour-toggle" type="button" aria-expanded={expanded} onClick={() => setExpandedTour(expanded ? null : index)}>{expanded ? (lang === "ar" ? "إخفاء تفاصيل الرحلة" : lang === "tr" ? "Programı gizle" : "Hide itinerary") : (lang === "ar" ? "اكتشف البرنامج وخطة الزيارة" : lang === "tr" ? "Programı ve gezi planını inceleyin" : "Explore tour & itinerary")}<span>{expanded ? "−" : "+"}</span></button>
+              {expanded && <div className="journey-details">
+                <p className="tour-overview">{details.overview}</p>
+                <h4>{lang === "ar" ? "أهم المعالم" : lang === "tr" ? "Öne Çıkan Yerler" : "Highlights"}</h4>
+                <ul>{details.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
+                <h4>{lang === "ar" ? "خطة الزيارة" : lang === "tr" ? "Gezi Programı" : "Suggested Itinerary"}</h4>
+                <div className="tour-schedule">{details.schedule.map(([time, activity]) => <div className="tour-stop" key={time}><time>{time}</time><p>{activity}</p></div>)}</div>
+              </div>}
+            </article>;
+          })}
         </div>
       </section>
 
