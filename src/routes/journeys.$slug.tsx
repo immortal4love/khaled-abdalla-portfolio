@@ -15,36 +15,6 @@ type Tour = {
   end: string;
 };
 
-type JourneyPhoto = { category: "giza" | "alex" | "cairo"; en: string; ar: string; tr: string; src: string; source: string };
-const commons = (file: string) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=1200";
-const journeyPhotos: Record<string, JourneyPhoto[]> = {
-  giza: [
-    { category:"giza", en:"The Pyramids of Giza", ar:"أهرامات الجيزة", tr:"Gize Piramitleri", src:commons("Gizeh Cheops Chephren Mykerinos BW 1.jpg"), source:"https://commons.wikimedia.org/wiki/Category:Quality_images_of_ancient_Egypt" },
-    { category:"giza", en:"The Great Sphinx", ar:"أبو الهول", tr:"Büyük Sfenks", src:commons("Great Sphinx of Giza (أبو الهول).jpg"), source:"https://commons.wikimedia.org/wiki/Category:Quality_images_of_ancient_Egypt" },
-    { category:"giza", en:"Grand Egyptian Museum", ar:"المتحف المصري الكبير", tr:"Büyük Mısır Müzesi", src:commons("View of Pyramids of Giza from Grand Egyptian Museum.jpg"), source:"https://commons.wikimedia.org/wiki/File:View_of_Pyramids_of_Giza_from_Grand_Egyptian_Museum.jpg" },
-    { category:"giza", en:"Ramesses II at the GEM", ar:"تمثال رمسيس الثاني بالمتحف الكبير", tr:"Büyük Mısır Müzesi’nde II. Ramses", src:commons("Statue of Ramesses II at the Grand Egyptian Museum.jpg"), source:"https://commons.wikimedia.org/wiki/File:Statue_of_Ramesses_II_at_the_Grand_Egyptian_Museum.jpg" },
-    { category:"giza", en:"The Hanging Obelisk", ar:"المسلة المعلقة", tr:"Asılı Dikilitaş", src:commons("Hanging Obelisk outside the Grand Egyptian Museum.jpg"), source:"https://commons.wikimedia.org/wiki/File:Hanging_Obelisk_outside_the_Grand_Egyptian_Museum.jpg" },
-    { category:"giza", en:"Khafre Enthroned", ar:"تمثال خفرع الجالس", tr:"Tahta Oturan Kefren", src:commons("Khafre Enthroned, near-front view.JPG"), source:"https://commons.wikimedia.org/wiki/File:Khafre_Enthroned,_near-front_view.JPG" },
-    { category:"giza", en:"Hatshepsut", ar:"تمثال حتشبسوت", tr:"Hatşepsut Heykeli", src:commons("Seated Statue of Hatshepsut MET DP116059.jpg"), source:"https://commons.wikimedia.org/wiki/File:Seated_Statue_of_Hatshepsut_MET_DP116059.jpg" },
-    { category:"giza", en:"The Golden Mask of Tutankhamun", ar:"قناع توت عنخ آمون الذهبي", tr:"Tutankhamun’un Altın Maskesi", src:commons("The golden mask of Pharaoh Tutankhamun.jpg"), source:"https://commons.wikimedia.org/wiki/File:The_golden_mask_of_Pharaoh_Tutankhamun.jpg" },
-    { category:"giza", en:"Tutankhamun’s Throne", ar:"كرسي عرش توت عنخ آمون", tr:"Tutankhamun’un Tahtı", src:commons("Tutankhamun - The King's Chair.jpg"), source:"https://commons.wikimedia.org/wiki/Category:Treasure_of_Tutankhamun" }
-  ],
-  alexandria: [
-    { category:"alex", en:"Catacombs of Kom El Shoqafa", ar:"سراديب كوم الشقافة", tr:"Kom el-Şukafa Yeraltı Mezarları", src:commons("Catacombs of Kom el-Shoqafa.jpg"), source:"https://commons.wikimedia.org/wiki/File:Catacombs_of_Kom_el-Shoqafa.jpg" },
-    { category:"alex", en:"Bibliotheca Alexandrina", ar:"مكتبة الإسكندرية", tr:"İskenderiye Kütüphanesi", src:commons("Egypt, Alexandria, Bibliotheca Alexandrina.jpg"), source:"https://commons.wikimedia.org/wiki/File:Egypt,_Alexandria,_Bibliotheca_Alexandrina.jpg" },
-    { category:"alex", en:"Mediterranean Coast", ar:"شاطئ البحر المتوسط", tr:"Akdeniz Kıyısı", src:commons("Coast of Alexandria, A view From Bibliotheca Alexandrina, Egypt.jpg"), source:"https://commons.wikimedia.org/wiki/File:Coast_of_Alexandria,_A_view_From_Bibliotheca_Alexandrina,_Egypt.jpg" },
-    { category:"alex", en:"Qaitbay Citadel", ar:"قلعة قايتباي", tr:"Kayıtbay Kalesi", src:commons("Citadel of Qaitbay in Alexandria, Egypt.png"), source:"https://commons.wikimedia.org/wiki/File:Citadel_of_Qaitbay_in_Alexandria,_Egypt.png" }
-  ],
-  "old-cairo": [
-    { category:"cairo", en:"Saladin Citadel", ar:"قلعة صلاح الدين", tr:"Selahaddin Kalesi", src:commons("Citadel of Saladin & Mohamed Ali Mosque.jpg"), source:"https://commons.wikimedia.org/wiki/File:Citadel_of_Saladin_%26_Mohamed_Ali_Mosque.jpg" },
-    { category:"cairo", en:"Mosque of Muhammad Ali — Exterior", ar:"جامع محمد علي من الخارج", tr:"Kavalalı Mehmet Ali Paşa Camii — Dış", src:commons("Mosque of Muhammad Ali, Cairo Citadel.jpg"), source:"https://commons.wikimedia.org/wiki/File:Mosque_of_Muhammad_Ali,_Cairo_Citadel.jpg" },
-    { category:"cairo", en:"Mosque of Amr ibn al-As", ar:"جامع عمرو بن العاص", tr:"Amr bin As Camii", src:commons("Mosque of Amr Interior.jpg"), source:"https://commons.wikimedia.org/wiki/File:Mosque_of_Amr_Interior.jpg" },
-    { category:"cairo", en:"The Hanging Church", ar:"الكنيسة المعلقة", tr:"Asma Kilise", src:commons("Hanging Church (Al-Muallaqa), Old Cairo, 2020.jpg"), source:"https://commons.wikimedia.org/wiki/Category:Egypt_photographs_taken_on_2020-03-04" },
-    { category:"cairo", en:"Babylon Fortress", ar:"حصن بابليون", tr:"Babil Kalesi", src:commons("Walls of the Roman fortress of Babylon, Old Cairo, 2020.jpg"), source:"https://commons.wikimedia.org/wiki/Category:Egypt_photographs_taken_on_2020-03-04" },
-    { category:"cairo", en:"Ben Ezra Synagogue", ar:"كنيس بن عزرا", tr:"Ben Ezra Sinagogu", src:commons("Interior of the Ben Ezra Synagogue, Old Cairo, 2020.jpg"), source:"https://commons.wikimedia.org/wiki/Category:Egypt_photographs_taken_on_2020-03-04" }
-  ]
-};
-
 const tours: Record<string,Tour> = {
   giza: {
     title: { en:"Giza Pyramids & Grand Egyptian Museum", ar:"أهرامات الجيزة والمتحف المصري الكبير", tr:"Gize Piramitleri ve Büyük Mısır Müzesi" },
@@ -166,18 +136,6 @@ function JourneyPage() {
         <p className="journey-detail-note">{tour.note[lang]}</p>
       </section>
 
-      <section className="journey-detail-panel journey-photo-panel">
-        <h2>{lang==="ar"?"صور من محطات الرحلة":lang==="tr"?"YOLCULUKTAN FOTOĞRAFLAR":"Journey photo gallery"}</h2>
-        <div className="journey-photo-grid">
-          {(journeyPhotos[slug] || []).map(photo=><figure className="journey-photo" key={photo.en}>
-            <a href={photo.source} target="_blank" rel="noopener noreferrer" aria-label={lang==="ar"?"فتح مصدر الصورة والترخيص":lang==="tr"?"Fotoğraf kaynağını ve lisansını aç":"Open image source and licence"}>
-              <img src={photo.src} alt={photo[lang]} loading="lazy" decoding="async" />
-            </a>
-            <figcaption><strong>{photo[lang]}</strong><a href={photo.source} target="_blank" rel="noopener noreferrer">{lang==="ar"?"المصدر والترخيص":lang==="tr"?"Kaynak ve lisans":"Source & licence"} ↗</a></figcaption>
-          </figure>)}
-        </div>
-        <p className="journey-photo-credit">{lang==="ar"?"الصور من معرض الموقع على ويكيميديا كومنز. افتح رابط المصدر لكل صورة لمراجعة بيانات المصور والترخيص قبل إعادة استخدامها.":lang==="tr"?"Fotoğraflar sitenin Wikimedia Commons galerisinden alınmıştır. Yeniden kullanmadan önce fotoğrafçı ve lisans bilgileri için kaynak bağlantısını açın.":"These images are drawn from the site gallery on Wikimedia Commons. Open each source link to check photographer and licence details before reusing an image."}</p>
-      </section>
       <section className="journey-detail-cta">
         <p>{lang==="ar"?"هل ترغب في حجز هذه الجولة؟ أرسل لي تاريخ زيارتك وعدد الأشخاص وسأرد عليك بالتفاصيل المتاحة.":lang==="tr"?"Bu turla ilgileniyor musunuz? Ziyaret tarihinizi ve kişi sayısını gönderin; uygunluk ve ayrıntılar için size dönüş yapayım.":"Interested in this journey? Send your travel date and group size, and I’ll get back to you with availability and details."}</p>
         <a href={`https://wa.me/201501835003?text=${whatsappText}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/>{lang==="ar"?"استفسر عبر واتساب":lang==="tr"?"WhatsApp’tan bilgi alın":"Enquire on WhatsApp"}<ArrowUpRight size={17}/></a>
