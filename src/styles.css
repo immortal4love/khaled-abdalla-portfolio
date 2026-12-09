@@ -112,6 +112,23 @@ button { color:inherit; }
 .journey-info>a { width:34px; height:34px; border:1px solid rgba(77,153,148,.6); border-radius:50%; display:grid; place-items:center; color:var(--accent); flex:none; transition:background .25s,color .25s; }
 .journey-info>a:hover { background:var(--accent); color:var(--lapis); }
 .journey-info>a svg { width:16px; }
+
+.tour-toggle { width:100%; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:15px 22px; border:0; border-top:1px solid rgba(240,237,228,.1); background:rgba(77,153,148,.07); color:var(--accent); text-align:start; font:inherit; font-size:12px; cursor:pointer; transition:background .2s; }
+.tour-toggle:hover { background:rgba(77,153,148,.14); }
+.tour-toggle span { font-size:20px; line-height:1; }
+.journey-details { padding:22px; border-top:1px solid rgba(240,237,228,.1); color:rgba(240,237,228,.78); }
+.tour-overview { margin:0 0 22px; font-size:13px; line-height:1.85; }
+.journey-details h4 { margin:20px 0 11px; color:var(--accent); font-size:12px; font-weight:600; letter-spacing:.04em; }
+.journey-details ul { margin:0; padding-inline-start:20px; display:grid; gap:8px; font-size:12px; line-height:1.65; }
+.tour-schedule { display:grid; gap:0; }
+.tour-stop { display:grid; grid-template-columns:92px 1fr; gap:12px; padding:11px 0; border-bottom:1px solid rgba(240,237,228,.08); }
+.tour-stop:last-child { border-bottom:0; }
+.tour-stop time { color:var(--accent); font:11px var(--mono); padding-top:2px; }
+.tour-stop p { margin:0; font-size:12px; line-height:1.7; }
+.is-rtl .tour-stop { grid-template-columns:1fr 92px; }
+.is-rtl .tour-stop time { grid-column:2; grid-row:1; }
+.is-rtl .tour-stop p { grid-column:1; grid-row:1; }
+
 .journey-custom { background:rgba(77,153,148,.07); }
 .field-section { background:#0c1a2b; }
 .field-heading { margin-bottom:66px; }
