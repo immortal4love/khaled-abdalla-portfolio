@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">Alexandria Mediterranean coast</title><desc id="desc">Stylized illustration of Qaitbay Citadel beside the Mediterranean Sea.</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d9c8a8"/><stop offset="1" stop-color="#f0dfc2"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#6c9293"/><stop offset="1" stop-color="#315d67"/></linearGradient></defs>
+<rect width="1200" height="760" fill="url(#sky)"/><circle cx="930" cy="155" r="76" fill="#f5e7c9" opacity=".85"/>
+<path d="M0 430 Q180 400 360 430 T720 425 T1200 420 V760 H0Z" fill="url(#sea)"/>
+<path d="M0 510 Q160 490 320 515 T640 510 T960 510 T1200 500" fill="none" stroke="#d8d4bd" stroke-width="7" opacity=".55"/>
+<path d="M90 465 L110 400 175 365 245 390 275 465Z" fill="#b69b76"/><path d="M135 390 L150 315 205 315 225 390Z" fill="#c8ae88"/><path d="M155 315 L178 270 200 315Z" fill="#a88963"/>
+<path d="M350 455 L380 315 470 270 560 315 590 455Z" fill="#b79a72"/><path d="M390 315 L410 205 530 205 550 315Z" fill="#c9ae86"/><path d="M420 205 L470 145 520 205Z" fill="#a78861"/>
+<path d="M395 455 V350 H545 V455Z" fill="#d0b58d"/><path d="M420 360 H452 V415 H420ZM488 360 H520 V415 H488Z" fill="#725f4d"/><path d="M460 455 V385 Q470 365 480 385 V455Z" fill="#6b5a49"/>
+<path d="M610 450 Q760 430 900 450 T1200 440" fill="none" stroke="#d9c7a6" stroke-width="14" opacity=".7"/>
+<g fill="#f2e6cf" opacity=".8"><path d="M0 610 Q120 590 240 610 T480 610 T720 610 T960 610 T1200 610" fill="none" stroke="#f2e6cf" stroke-width="4"/><path d="M0 680 Q150 660 300 680 T600 680 T900 680 T1200 680" fill="none" stroke="#f2e6cf" stroke-width="3"/></g>
+</svg>
