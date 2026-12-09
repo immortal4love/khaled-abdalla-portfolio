@@ -248,3 +248,133 @@ button { color:inherit; }
   z-index: 11;
   cursor: pointer;
 }
+
+
+/* ── Pharaoh-inspired black & gold preview theme ── */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --lapis: #171717;
+  --lapis-deep: #0d0d0e;
+  --stone: #f1eadb;
+  --stone-dark: #d9cdb6;
+  --accent: #c9a15a;
+  --ink: #211d17;
+  --muted: #b7aa91;
+  --line: rgba(201,161,90,.22);
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'Cormorant Garamond', 'Cairo', serif;
+  --gold: #c9a15a;
+  --gold-light: #e2c98f;
+  --obsidian: #0d0d0e;
+  --papyrus: #f1eadb;
+}
+html, body, .portfolio { background:var(--obsidian); color:var(--papyrus); }
+body { font-family:'Cormorant Garamond','Cairo',serif; }
+:lang(ar), .is-rtl, .is-rtl * { font-family:'Cairo','Cormorant Garamond',serif; }
+::selection { background:var(--gold); color:#17130d; }
+.scroll-progress { background:linear-gradient(90deg,#9e783c,var(--gold-light)); }
+.site-header { background:rgba(13,13,14,.76); backdrop-filter:blur(16px); border-bottom-color:rgba(201,161,90,.24); }
+.brand-mark { color:var(--gold); }
+.brand strong { letter-spacing:.13em; }
+.brand small { color:#b8a783; }
+.desktop-nav a:hover,.header-cta svg,.header-cta:hover { color:var(--gold-light); }
+.language-switch { border-color:rgba(201,161,90,.35); }
+.language-switch button.active { background:var(--gold); color:#17130d; }
+.hero::before {
+  background:
+    radial-gradient(ellipse at 78% 45%,rgba(201,161,90,.14),transparent 42%),
+    linear-gradient(120deg,#0b0b0c 0%,#191713 58%,#101011 100%);
+}
+.hero::after {
+  content:""; position:absolute; z-index:-1; inset:18px;
+  border:1px solid rgba(201,161,90,.12); pointer-events:none;
+  mask-image:linear-gradient(to bottom,black,transparent 78%);
+}
+.eyebrow,.hero h1 em,.hero-index i,.scroll-cue svg,.hero-side-note { color:var(--gold); }
+.eyebrow-dot { background:var(--gold); box-shadow:0 0 0 5px rgba(201,161,90,.13); }
+.hero h1,.about-heading h2,.section-heading h2,.profile-top h2,.contact-content h2 {
+  font-family:'Cormorant Garamond','Cairo',serif;
+  letter-spacing:-.035em;
+}
+.hero-description { color:rgba(241,234,219,.76); }
+.primary-link { border-color:rgba(201,161,90,.65); }
+.primary-link span,.contact-link span { background:var(--gold); color:#17130d; }
+.hero-photo { border:1px solid rgba(201,161,90,.48); box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 7px rgba(201,161,90,.045); filter:saturate(.82) contrast(1.08); }
+.hero-orbit { border-color:rgba(201,161,90,.24); }
+.orbit-two { border-color:rgba(241,234,219,.12); }
+.hero-caption,.hero-index { color:#d2c19d; }
+.section-pad { position:relative; }
+.about-section,.profile-section { background:#eee5d3; color:#211d17; }
+.about-section::before,.profile-section::before {
+  content:""; position:absolute; inset:18px; pointer-events:none;
+  border:1px solid rgba(151,112,53,.18);
+  background:repeating-linear-gradient(135deg,transparent 0 34px,rgba(151,112,53,.025) 35px 36px);
+}
+.section-rail,.section-rail span,.about-heading .eyebrow,.profile-top .eyebrow,
+.about-facts strong,.fact-strip>span,.timeline-date,.language-band strong { color:#98733d; }
+.section-rail i,.fact-strip i { background:var(--gold); }
+.about-stamp { color:#98733d; border-color:rgba(152,115,61,.32); }
+.about-copy p,.profile-top>p { color:#625747; }
+.about-facts,.fact-strip,.timeline-line,.language-band { border-color:rgba(82,62,34,.2); }
+.about-facts strong { color:#98733d; }
+.about-facts span,.fact-strip { color:#756852; }
+.journeys-section { background:#171614; position:relative; }
+.journeys-section::before,.field-section::before {
+  content:""; position:absolute; top:0; left:9vw; right:9vw; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,161,90,.65),transparent);
+}
+.section-heading .eyebrow,.profile-top .eyebrow { color:var(--gold); }
+.section-heading>p { color:rgba(241,234,219,.66); }
+.journey-card { border-color:rgba(201,161,90,.2); background:rgba(241,234,219,.025); }
+.journey-card:hover { border-color:rgba(226,201,143,.8); box-shadow:0 14px 38px rgba(0,0,0,.2); }
+.journey-art { background:#242018; }
+.journey-art::before {
+  content:""; position:absolute; z-index:1; inset:9px; border:1px solid rgba(226,201,143,.28); pointer-events:none;
+}
+.journey-info h3,.field-copy h3 { font-family:'Cormorant Garamond','Cairo',serif; }
+.journey-info>a { border-color:rgba(201,161,90,.65); color:var(--gold); }
+.journey-info>a:hover { background:var(--gold); color:#17130d; }
+.tour-toggle { color:var(--gold-light); background:rgba(201,161,90,.08); }
+.tour-toggle:hover { background:rgba(201,161,90,.16); }
+.journey-details h4,.tour-stop time,.field-copy>span { color:var(--gold-light); }
+.journey-custom { background:rgba(201,161,90,.07); }
+.field-section { background:#0e0e0f; position:relative; }
+.field-card { background:#191816; border-color:rgba(201,161,90,.2); }
+.field-image { background:#29241b; }
+.field-image::before {
+  content:""; position:absolute; z-index:1; inset:9px; border:1px solid rgba(226,201,143,.28); pointer-events:none;
+}
+.field-chip { border-color:rgba(226,201,143,.36); }
+.photo-credits a { text-decoration-color:rgba(201,161,90,.5); }
+.profile-section { background:#eee5d3; }
+.timeline-dot { background:var(--gold); outline-color:var(--gold); }
+.language-band { color:#98733d; }
+.contact-section { background:linear-gradient(120deg,#211c14,#0d0d0e 72%); }
+.contact-section::before { border-color:rgba(201,161,90,.2); box-shadow:0 0 0 50px rgba(201,161,90,.035),0 0 0 100px rgba(201,161,90,.02); }
+.contact-ornament { border-color:rgba(226,201,143,.32); box-shadow:0 0 0 18px rgba(201,161,90,.06),0 0 0 36px rgba(201,161,90,.035); }
+.contact-link { border-color:rgba(201,161,90,.55); }
+.contact-phone>svg,.social-links a svg,.back-top svg { color:var(--gold); }
+.site-footer { background:#080808; border-top:1px solid rgba(201,161,90,.2); color:#b8aa8e; }
+.site-footer .brand-mark { color:var(--gold); }
+
+/* Fine-line motifs inspired by temple geometry, kept deliberately subtle. */
+.about-section .section-rail::after,.journeys-section .section-rail::after,
+.field-section .section-rail::after,.profile-section .section-rail::after {
+  content:""; width:34px; height:10px; margin-inline-start:8px; opacity:.42;
+  background:linear-gradient(135deg,transparent 42%,#b18a4b 43% 48%,transparent 49%),
+             linear-gradient(45deg,transparent 42%,#b18a4b 43% 48%,transparent 49%);
+  background-size:10px 10px;
+}
+.is-rtl .hero h1 { letter-spacing:0; line-height:1.25; }
+.is-rtl .hero-description,.is-rtl .about-copy p,.is-rtl .section-heading>p,
+.is-rtl .journey-info p,.is-rtl .journey-details,.is-rtl .field-copy p,
+.is-rtl .profile-top>p,.is-rtl .contact-content>p { font-family:'Cairo',sans-serif; }
+.is-rtl .about-section::before,.is-rtl .profile-section::before { direction:rtl; }
+@media (max-width:760px) {
+  .hero { padding-top:132px; }
+  .hero::after { inset:8px; }
+  .about-section::before,.profile-section::before { inset:8px; }
+  .journeys-section::before,.field-section::before { left:24px; right:24px; }
+  .journey-art::before,.field-image::before { inset:7px; }
+}
