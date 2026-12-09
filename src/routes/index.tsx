@@ -278,7 +278,7 @@ function Index() {
             const expanded = expandedTour === index;
             return <article className="journey-card reveal" key={tour.title}>
               <div className="journey-art"><img className="journey-photo" loading="lazy" decoding="async" src={tour.image} alt={tour.alt} /><span className="card-number">0{index + 1}</span></div>
-              <div className="journey-info"><div><h3>{tour.title}</h3><p>{tour.desc}</p></div><a href="#contact" aria-label={tour.title}><ArrowUpRight/></a></div>
+              <div className="journey-info"><div><h3>{tour.title}</h3><p>{tour.desc}</p></div><a href={`/journeys/${["giza","old-cairo","alexandria"][index]}`} aria-label={tour.title}><ArrowUpRight/></a></div>
               <button className="tour-toggle" type="button" aria-expanded={expanded} onClick={() => setExpandedTour(expanded ? null : index)}>{expanded ? (lang === "ar" ? "إخفاء تفاصيل الرحلة" : lang === "tr" ? "Programı gizle" : "Hide itinerary") : (lang === "ar" ? "اكتشف البرنامج وخطة الزيارة" : lang === "tr" ? "Programı ve gezi planını inceleyin" : "Explore tour & itinerary")}<span>{expanded ? "−" : "+"}</span></button>
               {expanded && <div className="journey-details">
                 <p className="tour-overview">{details.overview}</p>
