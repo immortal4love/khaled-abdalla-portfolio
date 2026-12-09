@@ -26,9 +26,9 @@ const copy = {
     aboutText2: "My background in tourism, hospitality and operations helps me look after both the details and the bigger picture — so you can focus on enjoying Egypt.",
     years: "12 years in Istanbul", languages: "Turkish & English", education: "Tourism & Hotels · 2005",
     journeyLabel: "CHOOSE YOUR WAY THROUGH EGYPT", journeyTitle: "Journeys shaped around you.", journeyText: "From the first pyramids to the lively streets of Cairo, explore Egypt at a pace that leaves room for questions, discoveries and unexpected moments.",
-    cairo: "Cairo & Giza", cairoDesc: "The Pyramids, the Sphinx and the stories of ancient Memphis — a first encounter with Egypt’s timeless icons.",
-    islamic: "Islamic Cairo", islamicDesc: "Mosques, madrasas, old gates and lively lanes. Read the city through its architecture, craft and everyday life.",
-    luxor: "Luxor & Upper Egypt", luxorDesc: "Temples, royal tombs and the landscapes of the Nile Valley, explored through the lives of the people who shaped them.",
+    cairo: "Giza Pyramids & Grand Egyptian Museum", cairoDesc: "Stand before the Great Pyramids and the Sphinx, then explore the Grand Egyptian Museum’s remarkable collection and the story of ancient Egypt.",
+    islamic: "Saladin Citadel & Old Cairo", islamicDesc: "Explore the Citadel of Saladin, Mosque of Amr ibn al-As, the Hanging Church and Ben Ezra Synagogue — a journey through Cairo’s Islamic and Coptic heritage.",
+    luxor: "Alexandria: Ancient City & Mediterranean", luxorDesc: "Discover the Catacombs of Kom El Shoqafa, Bibliotheca Alexandrina and Qaitbay Citadel overlooking the Mediterranean.",
     tailored: "A journey made for you", tailoredDesc: "A flexible itinerary shaped around your interests, travel rhythm and the places you most want to understand.",
     fieldLabel: "NOTES FROM THE FIELD", fieldTitle: "Every place has a story worth hearing.",
     gemTitle: "Grand Egyptian Museum", gemDesc: "A new way to encounter thousands of years of Egyptian history — from monumental sculpture to the details of daily life.",
@@ -54,9 +54,9 @@ const copy = {
     aboutText2: "خلفيتي في السياحة والضيافة وإدارة العمليات بتساعدني أهتم بالتفاصيل وبالصورة الكبيرة في نفس الوقت، علشان تركز أنت على الاستمتاع بمصر.",
     years: "12 سنة في إسطنبول", languages: "التركية والإنجليزية", education: "كلية السياحة والفنادق · 2005",
     journeyLabel: "اختار طريقك لاكتشاف مصر", journeyTitle: "رحلات تتشكل على ذوقك.", journeyText: "من الأهرامات إلى شوارع القاهرة النابضة بالحياة، نكتشف مصر بإيقاع يسمح بالأسئلة والتفاصيل واللحظات غير المتوقعة.",
-    cairo: "القاهرة والجيزة", cairoDesc: "الأهرامات وأبو الهول وحكايات منف القديمة؛ بداية لا تُنسى مع أشهر رموز مصر.",
-    islamic: "القاهرة الإسلامية", islamicDesc: "مساجد ومدارس وأبواب تاريخية وشوارع حية؛ نقرأ المدينة من خلال عمارتها وحرفها وحياة أهلها.",
-    luxor: "الأقصر وصعيد مصر", luxorDesc: "المعابد والمقابر الملكية ومشهد النيل، من خلال حكايات الملوك والناس الذين صنعوا التاريخ.",
+    cairo: "الأهرامات والمتحف المصري الكبير", cairoDesc: "اكتشف أهرامات الجيزة وأبو الهول، ثم تعرّف على كنوز المتحف المصري الكبير وحكايات الحضارة المصرية القديمة.",
+    islamic: "قلعة صلاح الدين ومصر القديمة", islamicDesc: "زيارة قلعة صلاح الدين، وجامع عمرو بن العاص، والكنيسة المعلقة، وكنيس بن عزرا؛ رحلة بين معالم القاهرة الإسلامية والقبطية.",
+    luxor: "الإسكندرية: المدينة القديمة والبحر المتوسط", luxorDesc: "اكتشف سراديب كوم الشقافة، ومكتبة الإسكندرية، وقلعة قايتباي المطلة على البحر المتوسط.",
     tailored: "رحلة مصممة لك", tailoredDesc: "برنامج مرن يتشكل حسب اهتماماتك ووقتك والأماكن التي تحب أن تفهمها بعمق.",
     fieldLabel: "حكايات من الميدان", fieldTitle: "كل مكان وراه حكاية تستحق تتسمع.",
     gemTitle: "المتحف المصري الكبير", gemDesc: "طريقة جديدة لاكتشاف آلاف السنين من تاريخ مصر؛ من التماثيل الضخمة إلى تفاصيل الحياة اليومية.",
@@ -82,9 +82,9 @@ const copy = {
     aboutText2: "Turizm, konaklama ve operasyon alanındaki geçmişim sayesinde hem ayrıntılarla hem de büyük resimle ilgileniyorum; böylece siz Mısır’ın keyfini çıkarabilirsiniz.",
     years: "İstanbul’da 12 yıl", languages: "Türkçe ve İngilizce", education: "Turizm ve Otelcilik · 2005",
     journeyLabel: "MISIR’DA KENDİ YOLUNUZU SEÇİN", journeyTitle: "Size göre şekillenen yolculuklar.", journeyText: "Piramitlerden Kahire’nin hareketli sokaklarına kadar Mısır’ı; sorulara, keşiflere ve beklenmedik anlara yer bırakan bir tempoyla keşfedin.",
-    cairo: "Kahire & Gize", cairoDesc: "Piramitler, Sfenks ve antik Memphis’in hikâyeleriyle Mısır’ın zamansız simgelerine ilk bakış.",
-    islamic: "İslamî Kahire", islamicDesc: "Camiler, medreseler, eski kapılar ve canlı sokaklar. Şehri mimarisi, zanaatı ve günlük yaşamıyla okuyun.",
-    luxor: "Luksor & Yukarı Mısır", luxorDesc: "Tapınaklar, kraliyet mezarları ve Nil Vadisi; tarihe yön veren insanların hikâyeleriyle.",
+    cairo: "Gize Piramitleri & Büyük Mısır Müzesi", cairoDesc: "Gize Piramitleri ve Sfenks’i keşfedin; ardından Büyük Mısır Müzesi’nde antik Mısır’ın hazineleriyle tanışın.",
+    islamic: "Selahaddin Eyyubi Kalesi & Eski Kahire", islamicDesc: "Selahaddin Eyyubi Kalesi, Amr İbnü’l-Âs Camii, Asılı Kilise ve Ben Ezra Sinagogu’nu ziyaret ederek Kahire’nin İslamî ve Kıpti mirasını keşfedin.",
+    luxor: "İskenderiye: Antik Kent & Akdeniz", luxorDesc: "Kom el-Şukafa Yeraltı Mezarları, İskenderiye Kütüphanesi ve Akdeniz’e bakan Kayıtbay Kalesi’ni keşfedin.",
     tailored: "Size özel bir rota", tailoredDesc: "İlgi alanlarınıza, seyahat temponuza ve daha yakından tanımak istediğiniz yerlere göre esnek bir program.",
     fieldLabel: "SAHADAN NOTLAR", fieldTitle: "Her yerin anlatılmaya değer bir hikâyesi var.",
     gemTitle: "Büyük Mısır Müzesi", gemDesc: "Anıtsal heykellerden günlük yaşamın ayrıntılarına kadar binlerce yıllık Mısır tarihine yeni bir bakış.",
@@ -184,10 +184,9 @@ function Index() {
       <section className="journeys-section section-pad" id="journeys">
         <div className="section-heading reveal"><div><p className="eyebrow">02 / {t.journeyLabel}</p><h2>{t.journeyTitle}</h2></div><p>{t.journeyText}</p></div>
         <div className="journey-grid">
-          <article className="journey-card journey-large reveal"><div className="journey-art"><img className="journey-photo" loading="lazy" decoding="async" src="/images/giza-sphinx.jpg" alt="The Great Sphinx and pyramids of Giza" /><span className="card-number">01</span></div><div className="journey-info"><div><h3>{t.cairo}</h3><p>{t.cairoDesc}</p></div><a href="#contact" aria-label={t.cairo}><ArrowUpRight/></a></div></article>
-          <article className="journey-card reveal"><div className="journey-art"><img className="journey-photo" loading="lazy" decoding="async" src="/images/islamic-cairo.jpg" alt="Al-Hakim Mosque in historic Cairo" /><span className="card-number">02</span></div><div className="journey-info"><div><h3>{t.islamic}</h3><p>{t.islamicDesc}</p></div><a href="#contact" aria-label={t.islamic}><ArrowUpRight/></a></div></article>
-          <article className="journey-card reveal"><div className="journey-art"><img className="journey-photo" loading="lazy" decoding="async" src="/images/karnak-luxor.jpg" alt="Ancient columns at Karnak Temple in Luxor" /><span className="card-number">03</span></div><div className="journey-info"><div><h3>{t.luxor}</h3><p>{t.luxorDesc}</p></div><a href="#contact" aria-label={t.luxor}><ArrowUpRight/></a></div></article>
-          <article className="journey-card journey-custom reveal"><div className="journey-art"><img className="journey-photo" loading="lazy" decoding="async" src="/images/istanbul-bosphorus.jpg" alt="Istanbul skyline beside the Bosphorus" /><span className="card-number">04</span></div><div className="journey-info"><div><h3>{t.tailored}</h3><p>{t.tailoredDesc}</p></div><a href="#contact" aria-label={t.tailored}><ArrowUpRight/></a></div></article>
+          <article className="journey-card journey-large reveal"><div className="journey-art"><img className="journey-photo" loading="lazy" decoding="async" src="/images/gem-facade.jpg" alt="The Grand Egyptian Museum beside the Giza Pyramids" /><span className="card-number">01</span></div><div className="journey-info"><div><h3>{t.cairo}</h3><p>{t.cairoDesc}</p></div><a href="#contact" aria-label={t.cairo}><ArrowUpRight/></a></div></article>
+          <article className="journey-card reveal"><div className="journey-art"><img className="journey-photo" loading="lazy" decoding="async" src="/images/old-cairo-street.jpg" alt="Historic Cairo, representing the Citadel and Old Cairo heritage sites" /><span className="card-number">02</span></div><div className="journey-info"><div><h3>{t.islamic}</h3><p>{t.islamicDesc}</p></div><a href="#contact" aria-label={t.islamic}><ArrowUpRight/></a></div></article>
+          <article className="journey-card reveal"><div className="journey-art"><img className="journey-photo" loading="lazy" decoding="async" src="/images/alexandria-coast.svg" alt="Illustration of Qaitbay Citadel on the Mediterranean coast of Alexandria" /><span className="card-number">03</span></div><div className="journey-info"><div><h3>{t.luxor}</h3><p>{t.luxorDesc}</p></div><a href="#contact" aria-label={t.luxor}><ArrowUpRight/></a></div></article>
         </div>
       </section>
 
