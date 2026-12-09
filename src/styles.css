@@ -376,3 +376,78 @@ body { font-family:'Cormorant Garamond','Cairo',serif; }
   .journeys-section::before,.field-section::before { left:24px; right:24px; }
   .journey-art::before,.field-image::before { inset:7px; }
 }
+
+
+/* ── Typography refinement: clearer, sturdier type without layout changes ── */
+:root {
+  --sans: 'Outfit', 'Cairo', sans-serif;
+}
+body {
+  font-family: 'Outfit', 'Cairo', sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+:lang(ar), .is-rtl, .is-rtl * {
+  font-family: 'Cairo', 'Outfit', sans-serif;
+}
+.hero h1,
+.about-heading h2,
+.section-heading h2,
+.profile-top h2,
+.contact-content h2,
+.journey-info h3,
+.field-copy h3,
+.timeline-item h3 {
+  font-family: 'Outfit', 'Cairo', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.hero h1 { font-weight: 600; }
+.hero h1 em { font-weight: 500; }
+.hero-description,
+.about-copy p,
+.section-heading > p,
+.profile-top > p,
+.contact-content > p:not(.eyebrow) {
+  font-weight: 400;
+}
+.journey-info h3,
+.field-copy h3,
+.timeline-item h3 { font-weight: 600; }
+.journey-info p,
+.journey-details,
+.tour-overview,
+.tour-stop p,
+.field-copy p,
+.about-copy p,
+.profile-top > p {
+  font-weight: 400;
+}
+.is-rtl .hero h1,
+.is-rtl .about-heading h2,
+.is-rtl .section-heading h2,
+.is-rtl .profile-top h2,
+.is-rtl .contact-content h2,
+.is-rtl .journey-info h3,
+.is-rtl .field-copy h3,
+.is-rtl .timeline-item h3 {
+  font-family: 'Cairo', 'Outfit', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.is-rtl .hero-description,
+.is-rtl .about-copy p,
+.is-rtl .section-heading > p,
+.is-rtl .journey-info p,
+.is-rtl .journey-details,
+.is-rtl .field-copy p,
+.is-rtl .profile-top > p,
+.is-rtl .contact-content > p {
+  font-family: 'Cairo', 'Outfit', sans-serif;
+  font-weight: 500;
+}
+@media (max-width:760px) {
+  .hero h1 { font-weight: 600; }
+  .is-rtl .hero h1 { font-weight: 700; }
+}
