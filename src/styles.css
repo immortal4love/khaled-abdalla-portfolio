@@ -695,3 +695,15 @@ html, body, .portfolio {
 .is-rtl .gallery-overlay,.is-rtl .gallery-note,.is-rtl .lightbox-caption{direction:rtl}
 @media(max-width:900px){.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gallery-overlay{padding:28px 10px 11px}.gallery-overlay strong{font-size:.8rem}.gallery-overlay small{font-size:.49rem}.gallery-filters{gap:7px}.gallery-filters button{padding:8px 13px;font-size:.75rem}.lightbox-caption{align-items:flex-start;flex-direction:column}}
+
+
+/* Personal guide portrait */
+.about-grid-profile { grid-template-columns: .9fr 1fr .72fr; gap:5vw; align-items:center; }
+.guide-portrait { position:relative; margin:0; width:100%; max-width:310px; justify-self:end; padding:9px; border:1px solid rgba(71,127,124,.55); background:linear-gradient(145deg,rgba(226,185,116,.25),rgba(77,153,148,.08)); box-shadow:0 24px 55px rgba(12,26,43,.16); }
+.guide-portrait::before { content:""; position:absolute; inset:17px -9px -9px 17px; border:1px solid rgba(71,127,124,.32); z-index:0; pointer-events:none; }
+.guide-portrait img { position:relative; z-index:1; display:block; width:100%; aspect-ratio:3/4; object-fit:cover; object-position:center 28%; filter:saturate(.92) contrast(1.02); }
+.guide-portrait figcaption { position:relative; z-index:1; display:flex; flex-direction:column; gap:6px; padding:15px 9px 7px; color:var(--ink); }
+.guide-portrait figcaption span { font:600 11px var(--mono); letter-spacing:.13em; }
+.guide-portrait figcaption small { color:#647778; font:8px/1.5 var(--mono); letter-spacing:.07em; }
+@media(max-width:1000px) { .about-grid-profile { grid-template-columns:1fr 1fr; } .guide-portrait { grid-column:2; grid-row:1 / span 2; max-width:270px; } }
+@media(max-width:680px) { .about-grid-profile { grid-template-columns:1fr; gap:32px; } .guide-portrait { grid-column:auto; grid-row:auto; justify-self:center; width:min(78%,300px); margin:8px auto 12px; } .guide-portrait::before { inset:13px -7px -7px 13px; } }
