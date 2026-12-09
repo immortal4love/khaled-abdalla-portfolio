@@ -255,7 +255,7 @@ function Index() {
                 <h4>{lang === "ar" ? "أهم المعالم" : lang === "tr" ? "Öne Çıkan Yerler" : "Highlights"}</h4>
                 <ul>{details.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
                 <h4>{lang === "ar" ? "خطة الزيارة" : lang === "tr" ? "Gezi Programı" : "Suggested Itinerary"}</h4>
-                <div className="tour-schedule">{details.schedule.map(([time, activity]) => <div className="tour-stop" key={time}><time>{time}</time><p>{activity}</p></div>)}</div>
+                <div className="tour-schedule">{details.schedule.map(([time, activity]) => <div className="tour-stop" key={time}><time>{time}</time><p>{activity}</p></div>)}</div><p className="tour-note">{lang === "ar" ? "المواعيد تقريبية وقد تتغير حسب حركة المرور ومواعيد فتح المواقع وظروف الزيارة." : lang === "tr" ? "Saatler yaklaşık olup trafiğe, ziyaret saatlerine ve saha koşullarına göre değişebilir." : "Times are approximate and may vary with traffic, opening hours and site conditions."}</p>
               </div>}
             </article>;
           })}
