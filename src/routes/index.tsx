@@ -4,11 +4,12 @@ import { ArrowDown, ArrowUpRight, Compass, Globe2, Mail, Menu, MessageCircle, Mo
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Khaled Abdalla | Egypt Tour Guide — Turkish & English" },
-      { name: "description", content: "Discover Egypt with Khaled Abdalla, a professional tour guide working in Turkish and English. Explore Cairo, Giza, Islamic Cairo, Luxor and more." },
+      { title: "Khaled Abdalla | Licensed Egypt Tour Guide — Turkish & English" },
+      { name: "description", content: "Explore the Giza Pyramids, Grand Egyptian Museum, Old Cairo and Alexandria with Khaled Abdalla, an Egypt-based Turkish- and English-speaking tour guide." },
       { property: "og:title", content: "Khaled Abdalla | Egypt Tour Guide" },
-      { property: "og:description", content: "A personal journey through Egypt, guided in Turkish and English." },
+      { property: "og:description", content: "Private guided journeys through Giza, the Grand Egyptian Museum, Old Cairo and Alexandria in Turkish and English." },
     ],
+    links: [{ rel: "canonical", href: "https://khaled-abdalla-portfolio.immortal4love4.workers.dev/" }],
   }),
   component: Index,
 });
@@ -17,7 +18,7 @@ type Lang = "en" | "ar" | "tr";
 
 const copy = {
   en: {
-    navAbout: "About", navTours: "Journeys", navStories: "Field notes", navContact: "Contact",
+    navAbout: "About", navTours: "Journeys", navStories: "Field notes", navGallery: "Gallery", navContact: "Contact",
     eyebrow: "EGYPT · TURKISH & ENGLISH", heroLine1: "Egypt, told", heroLine2: "with a human touch.",
     heroBody: "Explore the stories, places and people behind Egypt’s remarkable history — with a guide who makes every stop feel personal.",
     explore: "Explore the journeys", scroll: "SCROLL TO BEGIN", introLabel: "YOUR GUIDE IN EGYPT",
@@ -45,7 +46,7 @@ const copy = {
     facts: "THE WAY I WORK", fact1: "Clear, natural explanations", fact2: "Flexible pace and thoughtful planning", fact3: "A personal connection to every place",
   },
   ar: {
-    navAbout: "نبذة عني", navTours: "الجولات", navStories: "من الميدان", navContact: "تواصل",
+    navAbout: "نبذة عني", navTours: "الجولات", navStories: "من الميدان", navGallery: "معرض الصور", navContact: "تواصل",
     eyebrow: "مصر · التركية والإنجليزية", heroLine1: "اكتشف مصر", heroLine2: "بحكاية إنسانية.",
     heroBody: "تعرف على تاريخ مصر وأماكنها وناسها من خلال جولات تجمع بين المعلومة الواضحة والتجربة الشخصية.",
     explore: "اكتشف الجولات", scroll: "انزل لتبدأ الرحلة", introLabel: "مرشدك في مصر",
@@ -73,7 +74,7 @@ const copy = {
     facts: "طريقتي في العمل", fact1: "شرح واضح وطبيعي", fact2: "إيقاع مرن وتنظيم باهتمام", fact3: "تواصل شخصي مع كل مكان",
   },
   tr: {
-    navAbout: "Hakkımda", navTours: "Turlar", navStories: "Sahadan notlar", navContact: "İletişim",
+    navAbout: "Hakkımda", navTours: "Turlar", navStories: "Sahadan notlar", navGallery: "Galeri", navContact: "İletişim",
     eyebrow: "MISIR · TÜRKÇE & İNGİLİZCE", heroLine1: "Mısır’ı", heroLine2: "insan hikâyeleriyle keşfedin.",
     heroBody: "Mısır’ın tarihini, mekânlarını ve insanlarını; samimi anlatım ve kişisel bir deneyimle keşfedin.",
     explore: "Yolculukları keşfet", scroll: "BAŞLAMAK İÇİN KAYDIR", introLabel: "MISIR’DA REHBERİNİZ",
@@ -222,8 +223,10 @@ function Index() {
     return () => { reveal.disconnect(); window.removeEventListener("scroll", update); };
   }, [lang, rtl]);
 
+  useEffect(() => { if (!lightbox) return; const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setLightbox(null); }; window.addEventListener("keydown", onKeyDown); return () => window.removeEventListener("keydown", onKeyDown); }, [lightbox]);
+
   const closeMenu = () => setMenuOpen(false);
-  const links: [string, string][] = [ ["#about", t.navAbout], ["#journeys", t.navTours], ["#field-notes", t.navStories], ["#contact", t.navContact] ];
+  const links: [string, string][] = [ ["#about", t.navAbout], ["#journeys", t.navTours], ["#field-notes", t.navStories], ["#gallery", t.navGallery], ["#contact", t.navContact] ];
 
   return (
     <main className={`portfolio ${rtl ? "is-rtl" : ""}`}>
@@ -301,8 +304,8 @@ function Index() {
 
       <section className="gallery-section section-pad" id="gallery">
         <div className="section-heading reveal"><div><p className="eyebrow">04 / {lang === "ar" ? "معرض مصر" : lang === "tr" ? "MISIR GALERİSİ" : "EGYPT IN PICTURES"}</p><h2>{lang === "ar" ? "مصر... من آثارها إلى تفاصيلها." : lang === "tr" ? "Mısır’ın hikâyeleri, kare kare." : "A country of stories, captured."}</h2></div><p>{lang === "ar" ? "مجموعة مختارة من أبرز محطات رحلاتنا: الجيزة والمتحف المصري الكبير والقاهرة التاريخية والإسكندرية." : lang === "tr" ? "Gize’den Büyük Mısır Müzesi’ne, Eski Kahire’den İskenderiye’ye uzanan seçilmiş kareler." : "A curated look at the places we explore together — from Giza and the Grand Egyptian Museum to Old Cairo and Alexandria."}</p></div>
-        <div className="gallery-filters" role="group" aria-label="Filter gallery">
-          {([{id:"all",en:"All places",ar:"كل الصور",tr:"Tümü"},{id:"giza",en:"Giza & GEM",ar:"الجيزة والمتحف",tr:"Gize & Müze"},{id:"alex",en:"Alexandria",ar:"الإسكندرية",tr:"İskenderiye"},{id:"cairo",en:"Old Cairo",ar:"القاهرة التاريخية",tr:"Eski Kahire"}] as const).map((filter) => <button key={filter.id} className={galleryFilter===filter.id?"active":""} onClick={()=>setGalleryFilter(filter.id)}>{filter[lang]}</button>)}
+        <div className="gallery-filters" role="group" aria-label={lang === "ar" ? "تصفية الصور" : lang === "tr" ? "Galeriyi filtrele" : "Filter gallery"}>
+          {([{id:"all",en:"All places",ar:"كل الصور",tr:"Tümü"},{id:"giza",en:"Giza & GEM",ar:"الجيزة والمتحف",tr:"Gize & Müze"},{id:"alex",en:"Alexandria",ar:"الإسكندرية",tr:"İskenderiye"},{id:"cairo",en:"Old Cairo",ar:"القاهرة التاريخية",tr:"Eski Kahire"}] as const).map((filter) => <button key={filter.id} className={galleryFilter===filter.id?"active":""} aria-pressed={galleryFilter===filter.id} onClick={()=>setGalleryFilter(filter.id)}>{filter[lang]}</button>)}
         </div>
         <div className="gallery-grid">
           {galleryItems.filter((item)=>galleryFilter==="all"||item.category===galleryFilter).map((item,index)=><button className="gallery-item reveal" key={item.en} onClick={()=>setLightbox(item)} aria-label={lang==="ar"?"عرض صورة "+item.ar:lang==="tr"?item.tr+" fotoğrafını aç":"Open "+item.en+" photo"}>
@@ -315,7 +318,7 @@ function Index() {
       {lightbox && <div className="gallery-lightbox" role="dialog" aria-modal="true" aria-label={lightbox[lang]} onClick={()=>setLightbox(null)}><button className="lightbox-close" onClick={()=>setLightbox(null)} aria-label="Close">×</button><img src={lightbox.src} alt={lightbox[lang]} onClick={(event)=>event.stopPropagation()}/><div className="lightbox-caption"><strong>{lightbox[lang]}</strong><a href={lightbox.source} target="_blank" rel="noreferrer" onClick={(event)=>event.stopPropagation()}>{lang==="ar"?"المصدر والترخيص":lang==="tr"?"Kaynak ve lisans":"Source & licence"} ↗</a></div></div>}
 
       <section className="profile-section section-pad">
-        <div className="profile-top reveal"><div><p className="eyebrow">04 / {t.profileLabel}</p><h2>{t.profileTitle}</h2></div><p>{t.profileText}</p></div>
+        <div className="profile-top reveal"><div><p className="eyebrow">05 / {t.profileLabel}</p><h2>{t.profileTitle}</h2></div><p>{t.profileText}</p></div>
         <div className="timeline">
           <div className="timeline-line"/>
           <article className="timeline-item reveal"><span className="timeline-dot"/><span className="timeline-date">2021 — 2025</span><h3>{t.timeline1}</h3><p>{t.timelineDate1}</p></article>
