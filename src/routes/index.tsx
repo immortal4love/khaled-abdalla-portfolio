@@ -304,7 +304,7 @@ function Index() {
           {([{id:"all",en:"All places",ar:"كل الصور",tr:"Tümü"},{id:"giza",en:"Giza & GEM",ar:"الجيزة والمتحف",tr:"Gize & Müze"},{id:"alex",en:"Alexandria",ar:"الإسكندرية",tr:"İskenderiye"},{id:"cairo",en:"Old Cairo",ar:"القاهرة التاريخية",tr:"Eski Kahire"}] as const).map((filter) => <button key={filter.id} className={galleryFilter===filter.id?"active":""} onClick={()=>setGalleryFilter(filter.id)}>{filter[lang]}</button>)}
         </div>
         <div className="gallery-grid">
-          {galleryItems.filter((item)=>galleryFilter==="all"||item.category===galleryFilter).map((item,index)=><button className="gallery-item reveal" key={item.title} onClick={()=>setLightbox(item)} aria-label={lang==="ar"?"عرض صورة "+item.ar:lang==="tr"?item.tr+" fotoğrafını aç":"Open "+item.en+" photo"}>
+          {galleryItems.filter((item)=>galleryFilter==="all"||item.category===galleryFilter).map((item,index)=><button className="gallery-item reveal" key={item.en} onClick={()=>setLightbox(item)} aria-label={lang==="ar"?"عرض صورة "+item.ar:lang==="tr"?item.tr+" fotoğrafını aç":"Open "+item.en+" photo"}>
             <img loading="lazy" decoding="async" src={item.src} alt={item[lang]} />
             <span className="gallery-overlay"><small>{item.category==="giza"?"GIZA · GRAND EGYPTIAN MUSEUM":item.category==="alex"?"ALEXANDRIA · MEDITERRANEAN":"CAIRO · OLD CITY"}</small><strong>{item[lang]}</strong><i>↗</i></span>
           </button>)}
