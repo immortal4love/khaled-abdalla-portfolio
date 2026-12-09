@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://khaled-abdalla-portfolio.immortal4love4.workers.dev/sitemap.xml

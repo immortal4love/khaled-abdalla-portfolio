@@ -707,3 +707,15 @@ html, body, .portfolio {
 .guide-portrait figcaption small { color:#647778; font:8px/1.5 var(--mono); letter-spacing:.07em; }
 @media(max-width:1000px) { .about-grid-profile { grid-template-columns:1fr 1fr; } .guide-portrait { grid-column:2; grid-row:1 / span 2; max-width:270px; } }
 @media(max-width:680px) { .about-grid-profile { grid-template-columns:1fr; gap:32px; } .guide-portrait { grid-column:auto; grid-row:auto; justify-self:center; width:min(78%,300px); margin:8px auto 12px; } .guide-portrait::before { inset:13px -7px -7px 13px; } }
+
+/* Navigation and gallery accessibility refinements */
+.desktop-nav a[href="#gallery"] { color: var(--gold-light, #e2b974); }
+.gallery-filters button:focus-visible,.gallery-item:focus-visible,.lightbox-close:focus-visible,.desktop-nav a:focus-visible,.mobile-menu a:focus-visible {
+  outline: 3px solid #42c6b3;
+  outline-offset: 4px;
+}
+.gallery-item img { background:#132b35; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
