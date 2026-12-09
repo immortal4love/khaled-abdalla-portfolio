@@ -102,6 +102,30 @@ const copy = {
   },
 };
 
+type GalleryItem = {category:"giza"|"alex"|"cairo";en:string;ar:string;tr:string;src:string;source:string};
+const commons = (file:string) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=1200";
+const galleryItems:GalleryItem[] = [
+ {category:"giza",en:"The Pyramids of Giza",ar:"أهرامات الجيزة",tr:"Gize Piramitleri",src:commons("Gizeh Cheops Chephren Mykerinos BW 1.jpg"),source:"https://commons.wikimedia.org/wiki/Category:Quality_images_of_ancient_Egypt"},
+ {category:"giza",en:"The Great Sphinx",ar:"أبو الهول",tr:"Büyük Sfenks",src:commons("Great Sphinx of Giza (أبو الهول).jpg"),source:"https://commons.wikimedia.org/wiki/Category:Quality_images_of_ancient_Egypt"},
+ {category:"giza",en:"Grand Egyptian Museum",ar:"المتحف المصري الكبير",tr:"Büyük Mısır Müzesi",src:commons("View of Pyramids of Giza from Grand Egyptian Museum.jpg"),source:"https://commons.wikimedia.org/wiki/File:View_of_Pyramids_of_Giza_from_Grand_Egyptian_Museum.jpg"},
+ {category:"giza",en:"Ramesses II at the GEM",ar:"تمثال رمسيس الثاني بالمتحف الكبير",tr:"Büyük Mısır Müzesi’nde II. Ramses",src:commons("Statue of Ramesses II at the Grand Egyptian Museum.jpg"),source:"https://commons.wikimedia.org/wiki/File:Statue_of_Ramesses_II_at_the_Grand_Egyptian_Museum.jpg"},
+ {category:"giza",en:"The Hanging Obelisk",ar:"المسلة المعلقة",tr:"Asılı Dikilitaş",src:commons("Grand Egyptian Museum obelisk.jpg"),source:"https://commons.wikimedia.org/wiki/Category:Grand_Egyptian_Museum"},
+ {category:"giza",en:"Khafre Enthroned",ar:"تمثال خفرع الجالس",tr:"Tahta Oturan Kefren",src:commons("Khafre Enthroned.jpg"),source:"https://commons.wikimedia.org/wiki/Category:Khafre"},
+ {category:"giza",en:"Hatshepsut",ar:"تمثال حتشبسوت",tr:"Hatşepsut Heykeli",src:commons("Hatshepsut seated statue.jpg"),source:"https://commons.wikimedia.org/wiki/Category:Hatshepsut"},
+ {category:"giza",en:"The Golden Mask of Tutankhamun",ar:"قناع توت عنخ آمون الذهبي",tr:"Tutankhamun’un Altın Maskesi",src:commons("Mask of Tutankhamun.jpg"),source:"https://commons.wikimedia.org/wiki/Category:Golden_mask_of_Tutankhamun"},
+ {category:"giza",en:"Tutankhamun’s Throne",ar:"كرسي عرش توت عنخ آمون",tr:"Tutankhamun’un Tahtı",src:commons("Tutankhamun throne.jpg"),source:"https://commons.wikimedia.org/wiki/Category:Thrones_of_Tutankhamun"},
+ {category:"alex",en:"Catacombs of Kom El Shoqafa",ar:"سراديب كوم الشقافة",tr:"Kom el-Şukafa Yeraltı Mezarları",src:commons("Catacombs of Kom el-Shoqafa.jpg"),source:"https://commons.wikimedia.org/wiki/File:Catacombs_of_Kom_el-Shoqafa.jpg"},
+ {category:"alex",en:"Bibliotheca Alexandrina",ar:"مكتبة الإسكندرية",tr:"İskenderiye Kütüphanesi",src:commons("Egypt, Alexandria, Bibliotheca Alexandrina.jpg"),source:"https://commons.wikimedia.org/wiki/File:Egypt,_Alexandria,_Bibliotheca_Alexandrina.jpg"},
+ {category:"alex",en:"Mediterranean Coast",ar:"شاطئ البحر المتوسط",tr:"Akdeniz Kıyısı",src:commons("Coast of Alexandria, A view From Bibliotheca Alexandrina, Egypt.jpg"),source:"https://commons.wikimedia.org/wiki/File:Coast_of_Alexandria,_A_view_From_Bibliotheca_Alexandrina,_Egypt.jpg"},
+ {category:"alex",en:"Qaitbay Citadel",ar:"قلعة قايتباي",tr:"Kayıtbay Kalesi",src:commons("Citadel of Qaitbay in Alexandria, Egypt.png"),source:"https://commons.wikimedia.org/wiki/File:Citadel_of_Qaitbay_in_Alexandria,_Egypt.png"},
+ {category:"cairo",en:"Saladin Citadel",ar:"قلعة صلاح الدين",tr:"Selahaddin Kalesi",src:commons("Citadel of Saladin & Mohamed Ali Mosque.jpg"),source:"https://commons.wikimedia.org/wiki/File:Citadel_of_Saladin_%26_Mohamed_Ali_Mosque.jpg"},
+ {category:"cairo",en:"Mosque of Muhammad Ali — Exterior",ar:"جامع محمد علي من الخارج",tr:"Kavalalı Mehmet Ali Paşa Camii — Dış",src:commons("Mosque of Muhammad Ali, Cairo Citadel.jpg"),source:"https://commons.wikimedia.org/wiki/File:Mosque_of_Muhammad_Ali,_Cairo_Citadel.jpg"},
+ {category:"cairo",en:"Mosque of Amr ibn al-As",ar:"جامع عمرو بن العاص",tr:"Amr bin As Camii",src:commons("Mosque of Amr Interior.jpg"),source:"https://commons.wikimedia.org/wiki/File:Mosque_of_Amr_Interior.jpg"},
+ {category:"cairo",en:"The Hanging Church",ar:"الكنيسة المعلقة",tr:"Asma Kilise",src:commons("Hanging Church (Al-Muallaqa), Old Cairo, 2020.jpg"),source:"https://commons.wikimedia.org/wiki/Category:Egypt_photographs_taken_on_2020-03-04"},
+ {category:"cairo",en:"Babylon Fortress",ar:"حصن بابليون",tr:"Babil Kalesi",src:commons("Walls of the Roman fortress of Babylon, Old Cairo, 2020.jpg"),source:"https://commons.wikimedia.org/wiki/Category:Egypt_photographs_taken_on_2020-03-04"},
+ {category:"cairo",en:"Ben Ezra Synagogue",ar:"كنيس بن عزرا",tr:"Ben Ezra Sinagogu",src:commons("Interior of the Ben Ezra Synagogue, Old Cairo, 2020.jpg"),source:"https://commons.wikimedia.org/wiki/Category:Egypt_photographs_taken_on_2020-03-04"}
+];
+
 const tourDetails = {
   en: [
     {
@@ -172,6 +196,8 @@ function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [progress, setProgress] = useState(0);
   const [expandedTour, setExpandedTour] = useState<number | null>(null);
+  const [galleryFilter, setGalleryFilter] = useState<"all"|"giza"|"alex"|"cairo">("all");
+  const [lightbox, setLightbox] = useState<GalleryItem | null>(null);
   const t = copy[lang];
   const rtl = lang === "ar";
 
@@ -271,6 +297,21 @@ function Index() {
         </div>
         <p className="photo-credits">PHOTO CREDITS · <a href="https://www.pexels.com/photo/sphinx-and-pyramid-in-giza-14085756/" target="_blank" rel="noreferrer">Alexander Popovkin</a> · <a href="https://www.pexels.com/photo/facade-of-the-grand-egyptian-museum-in-giza-egypt-26964135/" target="_blank" rel="noreferrer">Omar Elsharawy</a> · <a href="https://www.pexels.com/photo/people-walking-on-street-3727261/" target="_blank" rel="noreferrer">Alex Azabache</a> · <a href="https://www.pexels.com/photo/al-hakim-mosque-in-cairo-25490172/" target="_blank" rel="noreferrer">Sameh Solow</a> · <a href="https://www.pexels.com/photo/ancient-columns-and-statues-at-karnak-temple-in-luxor-37559108/" target="_blank" rel="noreferrer">Muhammed Fatih Beki</a> · <a href="https://www.pexels.com/photo/bosphorus-view-of-istanbul-with-iconic-mosque-36168567/" target="_blank" rel="noreferrer">Mehmet Raşit Özarslan</a> · <a href="https://commons.wikimedia.org/wiki/File:The_Great_Pyramid_%26_The_Pyramid_of_Khafre_with_the_Great_Sphinx_in_the_foreground.jpg" target="_blank" rel="noreferrer">Giza: Slyronit (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Cairo_at_night_2025.jpg" target="_blank" rel="noreferrer">Cairo at night: Suha El-Qadi (CC0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Citadel_of_Qaitbay,_Alexandria,_Egypt.jpg" target="_blank" rel="noreferrer">Qaitbay Citadel: Vyacheslav Argenberg (CC BY 2.0)</a></p>
       </section>
+
+      <section className="gallery-section section-pad" id="gallery">
+        <div className="section-heading reveal"><div><p className="eyebrow">04 / {lang === "ar" ? "معرض مصر" : lang === "tr" ? "MISIR GALERİSİ" : "EGYPT IN PICTURES"}</p><h2>{lang === "ar" ? "مصر... من آثارها إلى تفاصيلها." : lang === "tr" ? "Mısır’ın hikâyeleri, kare kare." : "A country of stories, captured."}</h2></div><p>{lang === "ar" ? "مجموعة مختارة من أبرز محطات رحلاتنا: الجيزة والمتحف المصري الكبير والقاهرة التاريخية والإسكندرية." : lang === "tr" ? "Gize’den Büyük Mısır Müzesi’ne, Eski Kahire’den İskenderiye’ye uzanan seçilmiş kareler." : "A curated look at the places we explore together — from Giza and the Grand Egyptian Museum to Old Cairo and Alexandria."}</p></div>
+        <div className="gallery-filters" role="group" aria-label="Filter gallery">
+          {([{id:"all",en:"All places",ar:"كل الصور",tr:"Tümü"},{id:"giza",en:"Giza & GEM",ar:"الجيزة والمتحف",tr:"Gize & Müze"},{id:"alex",en:"Alexandria",ar:"الإسكندرية",tr:"İskenderiye"},{id:"cairo",en:"Old Cairo",ar:"القاهرة التاريخية",tr:"Eski Kahire"}] as const).map((filter) => <button key={filter.id} className={galleryFilter===filter.id?"active":""} onClick={()=>setGalleryFilter(filter.id)}>{filter[lang]}</button>)}
+        </div>
+        <div className="gallery-grid">
+          {galleryItems.filter((item)=>galleryFilter==="all"||item.category===galleryFilter).map((item,index)=><button className="gallery-item reveal" key={item.title} onClick={()=>setLightbox(item)} aria-label={lang==="ar"?"عرض صورة "+item.ar:lang==="tr"?item.tr+" fotoğrafını aç":"Open "+item.en+" photo"}>
+            <img loading="lazy" decoding="async" src={item.src} alt={item[lang]} />
+            <span className="gallery-overlay"><small>{item.category==="giza"?"GIZA · GRAND EGYPTIAN MUSEUM":item.category==="alex"?"ALEXANDRIA · MEDITERRANEAN":"CAIRO · OLD CITY"}</small><strong>{item[lang]}</strong><i>↗</i></span>
+          </button>)}
+        </div>
+        <p className="gallery-note">{lang==="ar"?"الصور مرتبطة بصفحاتها الأصلية على ويكيميديا كومنز، وتظهر بيانات المصور والترخيص في صفحة المصدر.":"Images are served from Wikimedia Commons. Open each source page for photographer and licence details."} <a href="https://commons.wikimedia.org/" target="_blank" rel="noreferrer">Wikimedia Commons ↗</a></p>
+      </section>
+      {lightbox && <div className="gallery-lightbox" role="dialog" aria-modal="true" aria-label={lightbox[lang]} onClick={()=>setLightbox(null)}><button className="lightbox-close" onClick={()=>setLightbox(null)} aria-label="Close">×</button><img src={lightbox.src} alt={lightbox[lang]} onClick={(event)=>event.stopPropagation()}/><div className="lightbox-caption"><strong>{lightbox[lang]}</strong><a href={lightbox.source} target="_blank" rel="noreferrer" onClick={(event)=>event.stopPropagation()}>{lang==="ar"?"المصدر والترخيص":lang==="tr"?"Kaynak ve lisans":"Source & licence"} ↗</a></div></div>}
 
       <section className="profile-section section-pad">
         <div className="profile-top reveal"><div><p className="eyebrow">04 / {t.profileLabel}</p><h2>{t.profileTitle}</h2></div><p>{t.profileText}</p></div>
