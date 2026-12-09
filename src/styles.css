@@ -451,3 +451,221 @@ body {
   .hero h1 { font-weight: 600; }
   .is-rtl .hero h1 { font-weight: 700; }
 }
+
+
+/* ── Nile Jewel art direction: a bolder, contemporary Egyptian palette ── */
+:root {
+  --lapis: #123b48;
+  --lapis-deep: #071d24;
+  --stone: #f5eddf;
+  --stone-dark: #e5d5bb;
+  --accent: #42c6b3;
+  --ink: #172f35;
+  --muted: #b7c9c4;
+  --line: rgba(226, 185, 116, .24);
+  --gold: #e2b974;
+  --gold-light: #f2d9a5;
+  --obsidian: #071d24;
+  --papyrus: #f5eddf;
+}
+html, body, .portfolio {
+  background: var(--obsidian);
+  color: var(--papyrus);
+}
+::selection { background: var(--accent); color: #06232a; }
+.scroll-progress {
+  background: linear-gradient(90deg, #42c6b3 0%, #e2b974 52%, #f2d9a5 100%);
+}
+.site-header {
+  background: rgba(7, 29, 36, .78);
+  border-bottom-color: rgba(226,185,116,.24);
+  box-shadow: 0 8px 35px rgba(0,0,0,.12);
+}
+.brand-mark, .header-cta svg, .header-cta:hover { color: var(--gold); }
+.brand small { color: #a9c3be; }
+.desktop-nav a { color: rgba(245,237,223,.78); }
+.desktop-nav a:hover { color: var(--accent); }
+.language-switch { border-color: rgba(226,185,116,.34); }
+.language-switch button.active {
+  background: var(--accent);
+  color: #06232a;
+  font-weight: 600;
+}
+.hero {
+  background: #071d24;
+}
+.hero::before {
+  background:
+    radial-gradient(ellipse at 76% 40%, rgba(66,198,179,.22), transparent 34%),
+    radial-gradient(ellipse at 12% 82%, rgba(226,185,116,.13), transparent 31%),
+    linear-gradient(122deg, #071d24 0%, #103744 53%, #152c43 100%);
+}
+.hero::after {
+  border-color: rgba(226,185,116,.22);
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+.eyebrow, .hero h1 em, .hero-index i, .scroll-cue svg,
+.hero-side-note, .section-heading .eyebrow { color: var(--accent); }
+.eyebrow-dot {
+  background: var(--gold);
+  box-shadow: 0 0 0 5px rgba(226,185,116,.15), 0 0 18px rgba(226,185,116,.25);
+}
+.hero h1 em { color: var(--gold-light); }
+.hero-description { color: rgba(245,237,223,.82); }
+.primary-link { border-color: rgba(66,198,179,.7); }
+.primary-link span, .contact-link span {
+  background: linear-gradient(135deg, #55d7c2, #2aa997);
+  color: #06232a;
+  box-shadow: 0 7px 22px rgba(66,198,179,.2);
+}
+.hero-photo {
+  border: 1px solid rgba(226,185,116,.62);
+  box-shadow: 0 32px 85px rgba(0,0,0,.48), 0 0 0 7px rgba(66,198,179,.08);
+  filter: saturate(.98) contrast(1.06);
+}
+.hero-orbit { border-color: rgba(66,198,179,.3); }
+.orbit-two { border-color: rgba(226,185,116,.24); }
+.hero-caption, .hero-index { color: #d9c9a9; }
+.scroll-cue { color: #b7c9c4; }
+
+/* Warm limestone: bright, calm contrast after the dark opening. */
+.about-section, .profile-section {
+  background:
+    radial-gradient(ellipse at 92% 12%, rgba(66,198,179,.09), transparent 34%),
+    linear-gradient(135deg, #f7f0e4 0%, #eee2cd 100%);
+  color: var(--ink);
+}
+.about-section::before, .profile-section::before {
+  border-color: rgba(18,83,83,.19);
+  background:
+    radial-gradient(circle at 1px 1px, rgba(18,83,83,.09) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+.section-rail, .section-rail span, .about-heading .eyebrow,
+.profile-top .eyebrow, .timeline-date, .language-band strong,
+.about-facts strong, .fact-strip > span { color: #167c78; }
+.section-rail i, .fact-strip i { background: #d69b50; }
+.about-stamp { color: #a46f36; border-color: rgba(164,111,54,.38); }
+.about-copy p, .profile-top > p { color: #52676a; }
+.about-facts, .fact-strip, .timeline-line, .language-band {
+  border-color: rgba(18,59,72,.2);
+}
+.about-facts strong { color: #167c78; }
+.about-facts span, .fact-strip { color: #667879; }
+.fact-strip > span { color: #167c78; }
+
+/* Deep lapis journey gallery with turquoise and warm brass details. */
+.journeys-section {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(66,198,179,.12), transparent 35%),
+    linear-gradient(145deg, #102f3d 0%, #102538 58%, #18263a 100%);
+}
+.journeys-section::before, .field-section::before {
+  background: linear-gradient(90deg, transparent, rgba(66,198,179,.75), rgba(226,185,116,.7), transparent);
+}
+.section-heading .eyebrow { color: var(--gold-light); }
+.section-heading > p { color: rgba(245,237,223,.74); }
+.journey-card {
+  border-color: rgba(226,185,116,.25);
+  background: linear-gradient(155deg, rgba(245,237,223,.075), rgba(245,237,223,.018));
+  box-shadow: 0 12px 35px rgba(0,0,0,.1);
+}
+.journey-card:hover {
+  border-color: rgba(66,198,179,.82);
+  box-shadow: 0 18px 48px rgba(0,0,0,.26), 0 0 0 1px rgba(66,198,179,.12);
+}
+.journey-art { background: #183d49; }
+.journey-art::before, .field-image::before {
+  border-color: rgba(242,217,165,.42);
+}
+.card-number { color: var(--gold-light); }
+.journey-info h3, .field-copy h3 { color: #fff4e2; }
+.journey-info p, .field-copy p { color: rgba(245,237,223,.72); }
+.journey-info > a {
+  border-color: rgba(66,198,179,.75);
+  color: var(--accent);
+}
+.journey-info > a:hover { background: var(--accent); color: #06232a; }
+.tour-toggle {
+  color: var(--gold-light);
+  background: rgba(66,198,179,.09);
+  border-top-color: rgba(226,185,116,.18);
+}
+.tour-toggle:hover { background: rgba(66,198,179,.17); }
+.tour-toggle span { color: var(--accent); }
+.journey-details { color: rgba(245,237,223,.84); }
+.journey-details h4, .tour-stop time, .field-copy > span { color: var(--gold-light); }
+.journey-custom {
+  background: linear-gradient(130deg, rgba(66,198,179,.14), rgba(226,185,116,.06));
+}
+
+/* Field notes shift into a restrained aubergine / midnight palette. */
+.field-section {
+  background:
+    radial-gradient(ellipse at 85% 45%, rgba(145,91,122,.16), transparent 38%),
+    linear-gradient(135deg, #201d31 0%, #111d2b 62%, #0b2028 100%);
+}
+.field-card {
+  background: linear-gradient(155deg, #2a293a, #172631);
+  border-color: rgba(226,185,116,.24);
+  box-shadow: 0 16px 38px rgba(0,0,0,.16);
+}
+.field-image { background: #263541; }
+.field-chip {
+  color: #fff1d7;
+  border-color: rgba(242,217,165,.48);
+  background: rgba(8,27,35,.78);
+}
+.photo-credits { color: rgba(245,237,223,.52); }
+.photo-credits a { color: #d6c8a9; text-decoration-color: rgba(66,198,179,.65); }
+.photo-credits a:hover { color: var(--accent); }
+
+/* Contact becomes a memorable jewel-toned finale. */
+.contact-section {
+  background:
+    radial-gradient(ellipse at 80% 35%, rgba(66,198,179,.2), transparent 35%),
+    radial-gradient(ellipse at 5% 100%, rgba(145,91,122,.18), transparent 38%),
+    linear-gradient(118deg, #102f3a 0%, #14273a 52%, #211e31 100%);
+}
+.contact-section::before {
+  border-color: rgba(66,198,179,.26);
+  box-shadow: 0 0 0 50px rgba(66,198,179,.045), 0 0 0 100px rgba(226,185,116,.035);
+}
+.contact-ornament {
+  border-color: rgba(242,217,165,.46);
+  box-shadow: 0 0 0 18px rgba(66,198,179,.075), 0 0 0 36px rgba(226,185,116,.045);
+}
+.contact-content > p:not(.eyebrow) { color: rgba(245,237,223,.78); }
+.contact-link { border-color: rgba(66,198,179,.65); }
+.contact-phone > svg, .social-links a svg, .back-top svg { color: var(--gold-light); }
+.social-links a { color: rgba(245,237,223,.84); }
+.social-links a:hover { color: var(--accent); }
+.site-footer {
+  background: #06171d;
+  border-top: 1px solid rgba(226,185,116,.26);
+  color: #b8c9c2;
+}
+.site-footer .brand-mark { color: var(--gold); }
+.footer-brand { color: #e8dfcc; }
+.back-top:hover { color: var(--accent); }
+
+/* Small controls and mobile navigation keep the same contrast system. */
+.menu-toggle { border-color: rgba(226,185,116,.38); }
+.menu-toggle svg { color: var(--gold-light); }
+.mobile-menu {
+  background: rgba(7,29,36,.97);
+  border-bottom-color: rgba(226,185,116,.26);
+}
+.mobile-menu a { border-bottom-color: rgba(226,185,116,.16); }
+.mobile-menu a svg { color: var(--accent); }
+.contact-link-pending { border-bottom-color: rgba(66,198,179,.55); }
+@media (max-width:760px) {
+  .hero::after { border-color: rgba(226,185,116,.18); }
+  .about-section::before, .profile-section::before {
+    background-size: 18px 18px;
+  }
+  .contact-ornament {
+    border-color: rgba(242,217,165,.36);
+    box-shadow: 0 0 0 14px rgba(66,198,179,.07), 0 0 0 28px rgba(226,185,116,.04);
+  }
+}
