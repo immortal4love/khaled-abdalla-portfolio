@@ -753,3 +753,23 @@ html, body, .portfolio {
 @media(max-width:650px){.journey-detail-header{padding:20px}.journey-detail-wrap{padding:34px 20px}.journey-detail-panel{padding:20px}.journey-detail-timeline article{grid-template-columns:74px 1fr;gap:10px}.journey-detail-cta{align-items:stretch;flex-direction:column}.journey-detail-cta a{width:100%}.journey-detail-meta{font-size:11px}}
 
 
+
+
+/* Hero portrait video: preserve the original 9:16 framing on desktop and mobile. */
+.hero-visual { min-width:0; }
+.hero-video { width:auto; max-width:min(100%,360px); height:min(66svh,570px); aspect-ratio:9 / 16; object-fit:cover; object-position:center; border-radius:2px; background:#081421; box-shadow:0 34px 80px rgba(0,0,0,.42),0 0 0 1px rgba(240,237,228,.16); }
+.hero-visual:has(.hero-video)::before { content:""; position:absolute; z-index:0; width:min(76%,420px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,rgba(77,153,148,.16),transparent 68%); pointer-events:none; }
+.hero-visual .hero-orbit { z-index:0; }
+.hero-visual .hero-index,.hero-visual .hero-caption { z-index:2; }
+@media (max-width:1050px) { .hero-video { height:min(62svh,520px); } }
+@media (max-width:760px) {
+  .hero { gap:30px; }
+  .hero-visual { height:auto; min-height:0; display:flex; justify-content:center; align-items:center; margin:8px auto 0; width:100%; }
+  .hero-video { height:min(62svh,460px); max-width: min(78vw,280px); width:auto; }
+  .hero-orbit.orbit-one { width:78%; height:90%; }
+  .hero-orbit.orbit-two { width:90%; height:100%; }
+  .hero-index { right:calc(50% - 150px); top:3%; }
+  .hero-caption { right:calc(50% - 125px); bottom:3%; }
+  .hero-side-note { display:none; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-video { animation:none; } }
