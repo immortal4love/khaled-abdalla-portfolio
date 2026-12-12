@@ -359,6 +359,17 @@ function Index() {
         <div className="contact-coordinates">EGYPT · 2026</div>
       </section>
 
+      <a
+        className="floating-whatsapp"
+        href={`https://wa.me/201501835003?text=${encodeURIComponent(lang === "ar" ? "مرحباً خالد، أرغب في الاستفسار عن جولة خاصة في مصر." : lang === "tr" ? "Merhaba Khaled, Mısır'da özel bir tur hakkında bilgi almak istiyorum." : "Hello Khaled, I’d like to ask about a private tour in Egypt.")}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={lang === "ar" ? "راسلني على واتساب" : lang === "tr" ? "WhatsApp'tan yazın" : "Chat with me on WhatsApp"}
+      >
+        <MessageCircle size={21} />
+        <span>{lang === "ar" ? "راسلني على واتساب" : lang === "tr" ? "WhatsApp'tan yazın" : "Chat on WhatsApp"}</span>
+      </a>
+
       <footer className="site-footer"><a href="#top" className="footer-brand"><Mark/><span>KHALED ABDALLA</span></a><p>{t.footerLine}</p><a href="#top" className="back-top">{t.footerTop}<ArrowUpRight size={15}/></a><small>© {new Date().getFullYear()} KHALED ABDALLA</small></footer>
     </main>
   );
