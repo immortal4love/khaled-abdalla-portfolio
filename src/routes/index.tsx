@@ -251,7 +251,7 @@ function Index() {
           <p className="hero-description">{t.heroBody}</p>
           <a className="primary-link" href="#journeys">{t.explore}<span><ArrowUpRight size={18}/></span></a>
         </div>
-        <div className="hero-visual"><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><video className="hero-photo hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://upload.wikimedia.org/wikipedia/commons/a/a2/Cairo_at_night_2025.jpg" aria-label="Khaled Abdalla guiding visitors through Egypt"><source src="/videos/khaled-egypt-tour.mp4" type="video/mp4" /></video><div className="hero-index"><span>01 / 04</span><i/></div><div className="hero-caption">AN OPEN DOOR TO EGYPT</div></div>
+        <div className="hero-visual"><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><video className="hero-photo hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://upload.wikimedia.org/wikipedia/commons/a/a2/Cairo_at_night_2025.jpg" aria-label="Khaled Abdalla guiding visitors through Egypt"><source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JdxSMywJqOgDmz8I2fI3w5YD5G/1d1be97c-4fba-40c5-a476-725ccacb50ca.mp4" type="video/mp4" /></video><div className="hero-index"><span>01 / 04</span><i/></div><div className="hero-caption">AN OPEN DOOR TO EGYPT</div></div>
         <a href="#about" className="scroll-cue"><span>{t.scroll}</span><ArrowDown size={16}/></a>
         <div className="hero-side-note">30° 02′ N&nbsp;&nbsp; 31° 14′ E</div>
       </section>
