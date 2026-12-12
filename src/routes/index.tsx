@@ -199,6 +199,10 @@ function Index() {
   const [expandedTour, setExpandedTour] = useState<number | null>(null);
   const [galleryFilter, setGalleryFilter] = useState<"all"|"giza"|"alex"|"cairo">("all");
   const [lightbox, setLightbox] = useState<GalleryItem | null>(null);
+  const [bookingTour, setBookingTour] = useState("Giza Pyramids & Grand Egyptian Museum");
+  const [bookingDate, setBookingDate] = useState("");
+  const [bookingGuests, setBookingGuests] = useState("2");
+  const [bookingNote, setBookingNote] = useState("");
   const t = copy[lang];
   const rtl = lang === "ar";
 
@@ -326,6 +330,48 @@ function Index() {
           <article className="timeline-item reveal"><span className="timeline-dot"/><span className="timeline-date">2005</span><h3>{t.timeline3}</h3><p>{t.timelineDate3}</p></article>
         </div>
         <div className="language-band reveal"><Globe2/><span>ARABIC</span><i/><strong>ENGLISH</strong><i/><strong>TÜRKÇE</strong><small>LANGUAGES OF CONNECTION</small></div>
+      </section>
+
+      <section className="booking-section section-pad" id="booking">
+        <div className="booking-intro">
+          <p className="eyebrow">05 / {lang === "ar" ? "خطط لرحلتك" : lang === "tr" ? "YOLCULUĞUNUZU PLANLAYIN" : "PLAN YOUR VISIT"}</p>
+          <h2>{lang === "ar" ? "خلينا نرتب جولتك في مصر." : lang === "tr" ? "Mısır gezinizi birlikte planlayalım." : "Let’s shape your Egypt journey."}</h2>
+          <p>{lang === "ar" ? "اختار تفاصيل مبدئية، وهتتبعت لي رسالة واتساب جاهزة نكمل من خلالها التخطيط." : lang === "tr" ? "İlk ayrıntıları seçin; planlamaya WhatsApp üzerinden devam edelim." : "Choose a few starting details and send them to me on WhatsApp. We’ll work out the rest together."}</p>
+        </div>
+        <form className="booking-form" onSubmit={(event) => {
+          event.preventDefault();
+          const labels = lang === "ar"
+            ? ["طلب جولة خاصة في مصر", "الرحلة", "التاريخ المقترح", "عدد الأشخاص", "تفاصيل إضافية"]
+            : lang === "tr"
+              ? ["Mısır'da özel tur talebi", "Tur", "Tercih edilen tarih", "Kişi sayısı", "Ek notlar"]
+              : ["Private tour enquiry for Egypt", "Tour", "Preferred date", "Number of guests", "Additional details"];
+          const message = [labels[0], labels[1] + ": " + bookingTour, labels[2] + ": " + (bookingDate || (lang === "ar" ? "مرن" : lang === "tr" ? "Esnek" : "Flexible")), labels[3] + ": " + bookingGuests, bookingNote ? labels[4] + ": " + bookingNote : ""].filter(Boolean).join("\n");
+          window.open("https://wa.me/201501835003?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
+        }}>
+          <label>{lang === "ar" ? "الجولة المهتم بيها" : lang === "tr" ? "İlgilendiğiniz tur" : "Tour of interest"}
+            <select value={bookingTour} onChange={(event) => setBookingTour(event.target.value)}>
+              <option value="Giza Pyramids & Grand Egyptian Museum">{lang === "ar" ? "أهرامات الجيزة والمتحف المصري الكبير" : lang === "tr" ? "Gize Piramitleri ve Büyük Mısır Müzesi" : "Giza Pyramids & Grand Egyptian Museum"}</option>
+              <option value="Old Cairo & Saladin Citadel">{lang === "ar" ? "القاهرة القديمة وقلعة صلاح الدين" : lang === "tr" ? "Eski Kahire ve Selahaddin Kalesi" : "Old Cairo & Saladin Citadel"}</option>
+              <option value="Alexandria">{lang === "ar" ? "الإسكندرية" : lang === "tr" ? "İskenderiye" : "Alexandria"}</option>
+              <option value="Custom itinerary">{lang === "ar" ? "برنامج خاص حسب اهتماماتي" : lang === "tr" ? "Size özel program" : "Custom itinerary"}</option>
+            </select>
+          </label>
+          <div className="booking-row">
+            <label>{lang === "ar" ? "موعد الزيارة (اختياري)" : lang === "tr" ? "Ziyaret tarihi (isteğe bağlı)" : "Visit date (optional)"}
+              <input type="date" value={bookingDate} onChange={(event) => setBookingDate(event.target.value)} />
+            </label>
+            <label>{lang === "ar" ? "عدد الأشخاص" : lang === "tr" ? "Kişi sayısı" : "Guests"}
+              <select value={bookingGuests} onChange={(event) => setBookingGuests(event.target.value)}>
+                {["1","2","3","4","5","6","7","8","9","10+"].map((n) => <option key={n} value={n}>{n}</option>)}
+              </select>
+            </label>
+          </div>
+          <label>{lang === "ar" ? "ملاحظات أو أماكن حابب تزورها (اختياري)" : lang === "tr" ? "Notlar veya görmek istediğiniz yerler (isteğe bağlı)" : "Notes or places you’d like to visit (optional)"}
+            <textarea rows={3} value={bookingNote} onChange={(event) => setBookingNote(event.target.value)} placeholder={lang === "ar" ? "مثلاً: عائلة معها أطفال، أو زيارة المتحف والأهرامات..." : lang === "tr" ? "Örn. çocuklu aile, müze ve piramit ziyareti..." : "For example: family with children, museum and pyramids..."}/>
+          </label>
+          <button type="submit" className="booking-submit">{lang === "ar" ? "إرسال الطلب عبر واتساب" : lang === "tr" ? "WhatsApp ile gönder" : "Send enquiry on WhatsApp"} <ArrowUpRight size={17}/></button>
+          <small>{lang === "ar" ? "الطلب لا يُعد حجزًا مؤكدًا؛ هنراجع التفاصيل والتوافر مع بعض." : lang === "tr" ? "Bu bir rezervasyon onayı değildir; ayrıntıları ve uygunluğu birlikte netleştiririz." : "This is an enquiry, not a confirmed booking. We’ll confirm details and availability together."}</small>
+        </form>
       </section>
 
       <section className="contact-section section-pad" id="contact">
