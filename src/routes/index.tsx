@@ -41,7 +41,7 @@ const copy = {
     timelineDate1: "Klas Hotel Istanbul · 2021–2025", timelineDate2: "Olbia Travel & Tourism · 2018–2020", timelineDate3: "Graduate · 2005",
     contactLabel: "YOUR EGYPT STORY STARTS HERE", contactTitle: "Let’s plan a meaningful journey.",
     contactText: "Tell me what you’re curious about, when you’re visiting and what kind of experience you have in mind. We can shape the details together.",
-    contactCta: "Chat on WhatsApp", emailCta: "Send an email", contactNote: "Choose the way you prefer to get in touch.",
+    contactCta: "Chat on WhatsApp", bookingCta: "Plan a tour", emailCta: "Send an email", contactNote: "Choose the way you prefer to get in touch.",
     footerLine: "A thoughtful way to discover Egypt.", footerTop: "Back to top", menu: "Open menu", close: "Close menu",
     facts: "THE WAY I WORK", fact1: "Clear, natural explanations", fact2: "Flexible pace and thoughtful planning", fact3: "A personal connection to every place",
   },
@@ -69,7 +69,7 @@ const copy = {
     timelineDate1: "Klas Hotel Istanbul · 2021–2025", timelineDate2: "Olbia Travel & Tourism · 2018–2020", timelineDate3: "التخرج · 2005",
     contactLabel: "حكايتك مع مصر تبدأ هنا", contactTitle: "تعالى نخطط لرحلة لها معنى.",
     contactText: "احكي لي عن اهتماماتك وموعد زيارتك ونوع التجربة اللي بتدور عليها، ونرتب التفاصيل مع بعض.",
-    contactCta: "تواصل معي على واتساب", emailCta: "ابعت لي إيميل", contactNote: "اختار الطريقة الأنسب ليك للتواصل.",
+    contactCta: "تواصل معي على واتساب", bookingCta: "خطط جولتك", emailCta: "ابعت لي إيميل", contactNote: "اختار الطريقة الأنسب ليك للتواصل.",
     footerLine: "اكتشف مصر بحكاية مختلفة.", footerTop: "العودة للأعلى", menu: "افتح القائمة", close: "إغلاق القائمة",
     facts: "طريقتي في العمل", fact1: "شرح واضح وطبيعي", fact2: "إيقاع مرن وتنظيم باهتمام", fact3: "تواصل شخصي مع كل مكان",
   },
@@ -97,7 +97,7 @@ const copy = {
     timelineDate1: "Klas Hotel Istanbul · 2021–2025", timelineDate2: "Olbia Travel & Tourism · 2018–2020", timelineDate3: "Mezuniyet · 2005",
     contactLabel: "MISIR HİKÂYENİZ BURADA BAŞLIYOR", contactTitle: "Anlamlı bir yolculuk planlayalım.",
     contactText: "İlgi alanlarınızı, ziyaret tarihinizi ve nasıl bir deneyim istediğinizi anlatın. Ayrıntıları birlikte şekillendirelim.",
-    contactCta: "WhatsApp’tan yazın", emailCta: "E-posta gönderin", contactNote: "Size uygun iletişim yöntemini seçin.",
+    contactCta: "WhatsApp’tan yazın", bookingCta: "Tur planlayın", emailCta: "E-posta gönderin", contactNote: "Size uygun iletişim yöntemini seçin.",
     footerLine: "Mısır’ı özenle keşfedin.", footerTop: "Başa dön", menu: "Menüyü aç", close: "Menüyü kapat",
     facts: "ÇALIŞMA TARZIM", fact1: "Açık ve doğal anlatım", fact2: "Esnek tempo ve özenli planlama", fact3: "Her yerle kişisel bağ",
   },
@@ -242,7 +242,7 @@ function Index() {
           <div className="language-switch" aria-label="Choose language">
             {(["en", "tr", "ar"] as Lang[]).map((l) => <button key={l} onClick={() => setLang(l)} className={lang === l ? "active" : ""} aria-pressed={lang === l}>{l.toUpperCase()}</button>)}
           </div>
-          <a href="#contact" className="header-cta">{t.navContact}<ArrowUpRight size={15}/></a>
+          <a href="#booking" className="header-cta">{t.bookingCta}<ArrowUpRight size={15}/></a>
           <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? t.close : t.menu} aria-expanded={menuOpen} aria-controls="mobile-navigation">{menuOpen ? <X/> : <Menu/>}</button>
         </div>
       </header>
