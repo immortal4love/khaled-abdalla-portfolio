@@ -268,6 +268,10 @@ function Index() {
           <figure className="guide-portrait reveal"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JdxSMywJqOgDmz8I2fI3w5YD5G/284f21b3-9c33-4e34-8118-47230b980746.jpg" alt="Khaled Abdalla, Egypt tour guide" loading="lazy" decoding="async"/><figcaption><span>KHALED ABDALLA</span><small>YOUR GUIDE IN EGYPT · TURKISH & ENGLISH</small></figcaption></figure>
         </div>
         <div className="fact-strip reveal"><span>{t.facts}</span><p><i/> {t.fact1}</p><p><i/> {t.fact2}</p><p><i/> {t.fact3}</p></div>
+        <div className="credentials-strip reveal">
+          <div><span className="credential-mark">✓</span><p><strong>{lang === "ar" ? "مرشد سياحي مرخص" : lang === "tr" ? "Lisanslı turist rehberi" : "Licensed Tour Guide"}</strong><small>{lang === "ar" ? "وزارة السياحة والآثار المصرية" : lang === "tr" ? "Mısır Turizm ve Eski Eserler Bakanlığı" : "Egyptian Ministry of Tourism and Antiquities"}</small></p></div>
+          <div><span className="credential-mark">✓</span><p><strong>{lang === "ar" ? "عضو نقابة المرشدين السياحيين" : lang === "tr" ? "Turist Rehberleri Sendikası Üyesi" : "Member of the Egyptian Tourist Guides Syndicate"}</strong><small>{lang === "ar" ? "اعتماد مهني وعضوية نقابية" : lang === "tr" ? "Mesleki üyelik ve temsil" : "Professional membership"}</small></p></div>
+        </div>
       </section>
 
       <section className="journeys-section section-pad" id="journeys">
