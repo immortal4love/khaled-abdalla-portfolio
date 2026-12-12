@@ -334,7 +334,7 @@ function Index() {
 
       <section className="booking-section section-pad" id="booking">
         <div className="booking-intro">
-          <p className="eyebrow">05 / {lang === "ar" ? "خطط لرحلتك" : lang === "tr" ? "YOLCULUĞUNUZU PLANLAYIN" : "PLAN YOUR VISIT"}</p>
+          <p className="eyebrow">06 / {lang === "ar" ? "خطط لرحلتك" : lang === "tr" ? "YOLCULUĞUNUZU PLANLAYIN" : "PLAN YOUR VISIT"}</p>
           <h2>{lang === "ar" ? "خلينا نرتب جولتك في مصر." : lang === "tr" ? "Mısır gezinizi birlikte planlayalım." : "Let’s shape your Egypt journey."}</h2>
           <p>{lang === "ar" ? "اختار تفاصيل مبدئية، وهتتبعت لي رسالة واتساب جاهزة نكمل من خلالها التخطيط." : lang === "tr" ? "İlk ayrıntıları seçin; planlamaya WhatsApp üzerinden devam edelim." : "Choose a few starting details and send them to me on WhatsApp. We’ll work out the rest together."}</p>
         </div>
