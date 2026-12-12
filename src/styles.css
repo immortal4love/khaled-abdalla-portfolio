@@ -803,3 +803,13 @@ html, body, .portfolio {
 .is-rtl .booking-submit{flex-direction:row-reverse}
 @media(max-width:760px){.booking-section{grid-template-columns:1fr;gap:28px}.booking-row{gap:10px}.booking-form{padding:22px}}
 @media(max-width:420px){.booking-row{grid-template-columns:1fr}}
+
+/* Professional credentials strip */
+.credentials-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px;padding:22px 24px;border:1px solid rgba(201,165,102,.32);background:linear-gradient(110deg,rgba(201,165,102,.09),rgba(255,255,255,.025));}
+.credentials-strip>div{display:flex;align-items:center;gap:14px;min-width:0}
+.credential-mark{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid var(--accent);border-radius:50%;color:var(--accent);font-size:17px}
+.credentials-strip p{display:grid;gap:5px;margin:0}
+.credentials-strip strong{color:var(--stone);font-size:13px;font-weight:600;line-height:1.5}
+.credentials-strip small{color:var(--muted);font-size:10px;line-height:1.5}
+.is-rtl .credentials-strip>div{flex-direction:row-reverse;text-align:right}
+@media(max-width:640px){.credentials-strip{grid-template-columns:1fr;padding:18px;gap:16px}}
