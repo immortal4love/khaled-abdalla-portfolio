@@ -13,7 +13,7 @@ type TourContent = {
 
 const tours: Record<string, TourContent> = {
   giza: {
-    title: "Gize Piramitleri ve Büyük Mısır Müzesi Özel Turu",
+    title: "Gize Piramitleri ve Büyük Mısır Müzesi",
     description: "Lisanslı Türkçe konuşan Mısır turist rehberi eşliğinde Gize Platosu’nu ve Büyük Mısır Müzesi’ni keşfedin. Khufu’nun Büyük Piramidi, Kefren Piramidi, Büyük Sfenks ve Eski Mısır uygarlığının önemli eserleri hakkında anlaşılır ve kapsamlı bilgiler alın.",
     seoDescription: "Lisanslı Türkçe rehber Khaled Abdalla ile Gize Piramitleri, Büyük Sfenks ve Büyük Mısır Müzesi’ni özel turla keşfedin.",
     highlights: ["Khufu’nun Büyük Piramidi ve Gize piramitlerinin tarihi", "Panoramik fotoğraf noktası ve Gize Platosu manzarası", "Büyük Sfenks ve Vadi Tapınağı", "Büyük Mısır Müzesi’nde seçkin eserler ve antik Mısır tarihi"],
