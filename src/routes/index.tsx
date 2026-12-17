@@ -231,6 +231,8 @@ function Index() {
     const video = document.querySelector<HTMLVideoElement>(".hero-video");
     const source = video?.querySelector<HTMLSourceElement>("source[data-src]");
     if (!video || !source) return;
+    // Keep the lightweight poster on phones; load the large hero video only on wider screens.
+    if (window.matchMedia("(max-width: 767px)").matches) return;
     const timer = window.setTimeout(() => {
       const src = source.dataset.src;
       if (!src) return;
