@@ -227,6 +227,20 @@ function Index() {
     return () => { reveal.disconnect(); window.removeEventListener("scroll", update); };
   }, [lang, rtl]);
 
+  useEffect(() => {
+    const video = document.querySelector<HTMLVideoElement>(".hero-video");
+    const source = video?.querySelector<HTMLSourceElement>("source[data-src]");
+    if (!video || !source) return;
+    const timer = window.setTimeout(() => {
+      const src = source.dataset.src;
+      if (!src) return;
+      source.src = src;
+      video.load();
+      void video.play().catch(() => {});
+    }, 1500);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   useEffect(() => { if (!lightbox) return; const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setLightbox(null); }; window.addEventListener("keydown", onKeyDown); return () => window.removeEventListener("keydown", onKeyDown); }, [lightbox]);
 
   const closeMenu = () => setMenuOpen(false);
@@ -236,7 +250,7 @@ function Index() {
     <main className={`portfolio ${rtl ? "is-rtl" : ""}`}>
       <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} />
       <header className="site-header">
-        <a href="#top" className="brand" aria-label="Khaled Abdalla home"><Mark/><span><strong>KHALED ABDALLA</strong><small>EGYPT TOUR GUIDE</small></span></a>
+        <a href="#top" className="brand"><Mark/><span><strong>KHALED ABDALLA</strong><small>EGYPT TOUR GUIDE</small></span></a>
         <nav className="desktop-nav" aria-label="Main navigation">{links.map(([href, label]) => <a href={href} key={href}>{label}</a>)}</nav>
         <div className="header-actions">
           <div className="language-switch" aria-label="Choose language">
@@ -255,7 +269,7 @@ function Index() {
           <p className="hero-description">{t.heroBody}</p>
           <a className="primary-link" href="#journeys">{t.explore}<span><ArrowUpRight size={18}/></span></a>
         </div>
-        <div className="hero-visual"><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><video className="hero-photo hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://upload.wikimedia.org/wikipedia/commons/a/a2/Cairo_at_night_2025.jpg" aria-label="Khaled Abdalla guiding visitors through Egypt"><source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JdxSMywJqOgDmz8I2fI3w5YD5G/1d1be97c-4fba-40c5-a476-725ccacb50ca.mp4" type="video/mp4" /></video><div className="hero-index"><span>01 / 04</span><i/></div><div className="hero-caption">AN OPEN DOOR TO EGYPT</div></div>
+        <div className="hero-visual"><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><video className="hero-photo hero-video" autoPlay muted loop playsInline preload="none" poster="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Cairo_at_night_2025.jpg/960px-Cairo_at_night_2025.jpg" aria-label="Khaled Abdalla guiding visitors through Egypt"><source data-src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JdxSMywJqOgDmz8I2fI3w5YD5G/1d1be97c-4fba-40c5-a476-725ccacb50ca.mp4" type="video/mp4" /></video><div className="hero-index"><span>01 / 04</span><i/></div><div className="hero-caption">AN OPEN DOOR TO EGYPT</div></div>
         <a href="#about" className="scroll-cue"><span>{t.scroll}</span><ArrowDown size={16}/></a>
         <div className="hero-side-note">30° 02′ N&nbsp;&nbsp; 31° 14′ E</div>
       </section>
@@ -433,7 +447,7 @@ function Index() {
       <section className="contact-section section-pad" id="contact">
         <div className="contact-ornament"><img src="/images/gem-facade.jpg" loading="lazy" decoding="async" alt="" /></div>
         <div className="contact-methods">
-  <a href="tel:+201501835003" className="contact-link contact-phone" aria-label="Call Khaled Abdalla">
+  <a href="tel:+201501835003" className="contact-link contact-phone">
     <Phone size={18} />
     <span className="contact-detail">+20 150 183 5003</span>
   </a>
@@ -466,7 +480,6 @@ function Index() {
         href={`https://wa.me/201501835003?text=${encodeURIComponent(lang === "ar" ? "مرحباً خالد، أرغب في الاستفسار عن جولة خاصة في مصر." : lang === "tr" ? "Merhaba Khaled, Mısır'da özel bir tur hakkında bilgi almak istiyorum." : "Hello Khaled, I’d like to ask about a private tour in Egypt.")}`}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={lang === "ar" ? "راسلني على واتساب" : lang === "tr" ? "WhatsApp'tan yazın" : "Chat with me on WhatsApp"}
       >
         <MessageCircle size={21} />
         <span>{lang === "ar" ? "راسلني على واتساب" : lang === "tr" ? "WhatsApp'tan yazın" : "Chat on WhatsApp"}</span>
