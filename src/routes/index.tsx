@@ -359,7 +359,8 @@ function Index() {
         <article className="review-card reveal">
           <div className="review-card-top">
             <div className="review-rating">
-              <span className="review-rating-caption">VERIFIED REVIEW</span>
+              <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <span className="review-rating-caption">FIVE-STAR GUEST REVIEW</span>
             </div>
             <span className="review-platform"><span className="review-platform-dot"/> SHARED ON BELOCAL.TRAVEL</span>
           </div>
