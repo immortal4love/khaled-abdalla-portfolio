@@ -9,7 +9,12 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Khaled Abdalla | Egypt Tour Guide" },
       { property: "og:description", content: "Private guided journeys through Giza, the Grand Egyptian Museum, Old Cairo and Alexandria in Turkish and English." },
     ],
-    links: [{ rel: "canonical", href: "https://khaled-abdalla-portfolio.immortal4love4.workers.dev/" }],
+    links: [
+      { rel: "canonical", href: "https://khaled-abdalla-portfolio.immortal4love4.workers.dev/" },
+      { rel: "alternate", hrefLang: "en", href: "https://khaled-abdalla-portfolio.immortal4love4.workers.dev/" },
+      { rel: "alternate", hrefLang: "tr", href: "https://khaled-abdalla-portfolio.immortal4love4.workers.dev/tr" },
+      { rel: "alternate", hrefLang: "x-default", href: "https://khaled-abdalla-portfolio.immortal4love4.workers.dev/" }
+    ],
   }),
   component: Index,
 });
@@ -262,7 +267,7 @@ function Index() {
         <nav className="desktop-nav" aria-label="Main navigation">{links.map(([href, label]) => <a href={href} key={href}>{label}</a>)}</nav>
         <div className="header-actions">
           <div className="language-switch" aria-label="Choose language">
-            {(["en", "tr", "ar"] as Lang[]).map((l) => <button key={l} onClick={() => setLang(l)} className={lang === l ? "active" : ""} aria-pressed={lang === l}>{l.toUpperCase()}</button>)}
+            {(["en", "tr", "ar"] as Lang[]).map((l) => l === "tr" ? <a key={l} href="/tr" className={lang === l ? "active" : ""} aria-label="Türkçe">TR</a> : <button key={l} onClick={() => setLang(l)} className={lang === l ? "active" : ""} aria-pressed={lang === l}>{l.toUpperCase()}</button>)}
           </div>
           <a href="#booking" className="header-cta">{t.bookingCta}<ArrowUpRight size={15}/></a>
           <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? t.close : t.menu} aria-expanded={menuOpen} aria-controls="mobile-navigation">{menuOpen ? <X/> : <Menu/>}</button>
