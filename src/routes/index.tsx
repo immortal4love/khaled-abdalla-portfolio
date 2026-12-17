@@ -314,6 +314,12 @@ function Index() {
             </article>;
           })}
         </div>
+        <nav className="turkish-tour-links" aria-label="Turkish private tour pages">
+          <span>Türkçe özel turlar:</span>
+          <a href="/tr/turlar/giza">Gize Piramitleri ve Büyük Mısır Müzesi</a>
+          <a href="/tr/turlar/old-cairo">Eski Kahire ve Selahaddin Kalesi</a>
+          <a href="/tr/turlar/alexandria">İskenderiye özel turu</a>
+        </nav>
       </section>
 
       <section className="field-section section-pad" id="field-notes">
