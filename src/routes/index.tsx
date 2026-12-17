@@ -331,7 +331,7 @@ function Index() {
             <p className="eyebrow">05 / {lang === "ar" ? "آراء الضيوف" : lang === "tr" ? "MİSAFİR YORUMLARI" : "GUEST REVIEWS"}</p>
             <h2>{lang === "ar" ? "تجارب حقيقية من ضيوفنا." : lang === "tr" ? "Misafirlerimizin deneyimleri." : "Kind words from our guests."}</h2>
           </div>
-          <span className="review-source-label">OFFICIAL GUIDES</span>
+          <span className="review-source-label">VERIFIED GUEST FEEDBACK</span>
         </div>
         <article className="review-card reveal">
           <div className="review-card-top">
@@ -353,6 +353,24 @@ function Index() {
           <div className="review-card-footer">
             <span className="review-avatar" aria-hidden="true">C</span>
             <div><strong>Christian Ludwig</strong><small>Guest · Official Guides</small></div>
+            <span className="review-original-note">ORIGINAL GUEST WORDS</span>
+          </div>
+        </article>
+        <article className="review-card reveal">
+          <div className="review-card-top">
+            <div className="review-rating">
+              <span className="review-rating-caption">VERIFIED REVIEW</span>
+            </div>
+            <span className="review-platform"><span className="review-platform-dot"/> SHARED ON BELOCAL.TRAVEL</span>
+          </div>
+          <div className="review-quote-mark" aria-hidden="true">“</div>
+          <h3>Verified Review</h3>
+          <div className="review-quote">
+            <p>I highly recommend Khaled as a professional tour guide. He is knowledgeable &amp; passionate about history. He always makes sure visitors have an enjoyable and memorable experience. A great guide and a wonderful person to explore Egypt with!</p>
+          </div>
+          <div className="review-card-footer">
+            <span className="review-avatar" aria-hidden="true">A</span>
+            <div><strong>Abdelrahman</strong><small>Guest · BeLocal.travel</small></div>
             <span className="review-original-note">ORIGINAL GUEST WORDS</span>
           </div>
         </article>
