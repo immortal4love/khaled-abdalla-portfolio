@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, Clock3, MapPin, MessageCircle } from "lucide-r
 type TourContent = {
   title: string;
   description: string;
+  seoDescription: string;
   highlights: string[];
   itinerary: { time: string; detail: string }[];
   duration: string;
@@ -14,6 +15,7 @@ const tours: Record<string, TourContent> = {
   giza: {
     title: "Gize Piramitleri ve Büyük Mısır Müzesi Özel Turu",
     description: "Lisanslı Türkçe konuşan Mısır turist rehberi eşliğinde Gize Platosu’nu ve Büyük Mısır Müzesi’ni keşfedin. Khufu’nun Büyük Piramidi, Kefren Piramidi, Büyük Sfenks ve Eski Mısır uygarlığının önemli eserleri hakkında anlaşılır ve kapsamlı bilgiler alın.",
+    seoDescription: "Lisanslı Türkçe rehber Khaled Abdalla ile Gize Piramitleri, Büyük Sfenks ve Büyük Mısır Müzesi’ni özel turla keşfedin.",
     highlights: ["Khufu’nun Büyük Piramidi ve Gize piramitlerinin tarihi", "Panoramik fotoğraf noktası ve Gize Platosu manzarası", "Büyük Sfenks ve Vadi Tapınağı", "Büyük Mısır Müzesi’nde seçkin eserler ve antik Mısır tarihi"],
     itinerary: [
       { time: "09:00", detail: "Kahire veya Gize’deki otelinizden özel araçla hareket." },
@@ -32,6 +34,7 @@ const tours: Record<string, TourContent> = {
   "old-cairo": {
     title: "Selahaddin Kalesi ve Eski Kahire Özel Turu",
     description: "Kahire’nin İslam, Kıpti ve Yahudi mirasını lisanslı Türkçe konuşan rehber eşliğinde tanıyın. Fustat’taki Amr bin As Camii’nden Kıpti Mahallesi’ne, Asma Kilise ve Ben Ezra Sinagogu’ndan Selahaddin Kalesi’ne uzanan özel bir kültür gezisi.",
+    seoDescription: "Lisanslı Türkçe rehber eşliğinde Selahaddin Kalesi, Asma Kilise, Ben Ezra Sinagogu ve Amr bin As Camii’ni keşfedin.",
     highlights: ["Fustat’taki Amr bin As Camii", "Kıpti Kahire ve Asma Kilise", "Ben Ezra Sinagogu ve Eski Kahire’nin çok katmanlı tarihi", "Selahaddin Kalesi ve Kavalalı Mehmet Ali Paşa Camii"],
     itinerary: [
       { time: "09:00", detail: "Kahire’deki otelinizden hareket." },
@@ -49,6 +52,7 @@ const tours: Record<string, TourContent> = {
   alexandria: {
     title: "İskenderiye Özel Günübirlik Turu",
     description: "Kahire’den Akdeniz kıyısındaki İskenderiye’ye uzanan özel bir gezi. Kom el-Şukafa Yeraltı Mezarları, Bibliotheca Alexandrina ve Kayıtbay Kalesi’ni Türkçe anlatımla keşfedin; antik dönemden günümüze şehrin tarihini tanıyın.",
+    seoDescription: "Kahire’den özel İskenderiye turu: Kom el-Şukafa, Bibliotheca Alexandrina ve Kayıtbay Kalesi’ni Türkçe rehberle keşfedin.",
     highlights: ["Kom el-Şukafa Yeraltı Mezarları", "Bibliotheca Alexandrina ve antik kütüphanenin mirası", "Akdeniz kıyısı ve Kayıtbay Kalesi", "İskenderiye’nin Yunan, Roma ve modern dönem tarihi"],
     itinerary: [
       { time: "07:00", detail: "Kahire’deki otelinizden İskenderiye’ye hareket." },
@@ -67,7 +71,7 @@ export const Route = createFileRoute("/tr/turlar/$slug")({
   head: ({ params }) => {
     const tour = tours[params.slug];
     const title = tour ? `${tour.title} | Khaled Abdalla` : "Mısır Özel Turları | Khaled Abdalla";
-    const description = tour?.description ?? "Mısır’da Türkçe özel turlar. Lisanslı turist rehberi Khaled Abdalla ile Kahire, Gize ve İskenderiye’yi keşfedin.";
+    const description = tour?.seoDescription ?? "Mısır’da Türkçe özel turlar. Lisanslı turist rehberi Khaled Abdalla ile Kahire, Gize ve İskenderiye’yi keşfedin.";
     const canonical = `https://khaled-abdalla-portfolio.immortal4love4.workers.dev/tr/turlar/${params.slug}`;
     return {
       meta: [
