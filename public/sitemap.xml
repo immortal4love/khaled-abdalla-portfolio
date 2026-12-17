@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://khaled-abdalla-portfolio.immortal4love4.workers.dev/tr</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://khaled-abdalla-portfolio.immortal4love4.workers.dev/tr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://khaled-abdalla-portfolio.immortal4love4.workers.dev/"/>
+  </url>
+  <url>
     <loc>https://khaled-abdalla-portfolio.immortal4love4.workers.dev/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
