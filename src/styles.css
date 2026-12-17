@@ -856,3 +856,11 @@ html, body, .portfolio {
   .review-original-note{width:100%;margin:8px 0 0;text-align:left}
   .is-rtl .review-original-note{margin-right:0;text-align:right}
 }
+
+
+/* Direct internal links to Turkish tour landing pages */
+.turkish-tour-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:26px 0 0;padding-top:18px;border-top:1px solid rgba(226,185,116,.22);font-size:12px}
+.turkish-tour-links span{color:#d8b778;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.turkish-tour-links a{color:rgba(255,255,255,.78);text-decoration:underline;text-decoration-color:rgba(216,183,120,.5);text-underline-offset:4px}
+.turkish-tour-links a:hover{color:#e5c58c}
+@media(max-width:640px){.turkish-tour-links{gap:12px;flex-direction:column;align-items:flex-start}}
