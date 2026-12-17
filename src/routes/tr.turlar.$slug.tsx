@@ -131,6 +131,12 @@ function TurkishTourPage() {
         <h2>Lisanslı Türkçe Konuşan Mısır Turist Rehberi</h2>
         <p>Khaled Abdalla, Mısır Turizm ve Eski Eserler Bakanlığı tarafından lisanslı turist rehberidir ve Mısır Turist Rehberleri Sendikası üyesidir. İstanbul’da 12 yıl yaşamış olması sayesinde Türk misafirlerle Türkçe iletişim kurar; gezileri ilgi alanlarınıza ve seyahat temponuza göre planlar.</p>
       </section>
+      <section className="journey-detail-panel">
+        <h2>Diğer Özel Mısır Turları</h2>
+        <ul className="journey-detail-highlights">
+          {Object.entries(tours).filter(([key]) => key !== slug).map(([key, otherTour]) => <li key={key}><a href={`/tr/turlar/${key}`}>{otherTour.title}</a></li>)}
+        </ul>
+      </section>
     </div>
   </main>;
 }
