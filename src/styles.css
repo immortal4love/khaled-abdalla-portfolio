@@ -869,3 +869,8 @@ html, body, .portfolio {
 .language-switch a { display:inline-flex; align-items:center; justify-content:center; border-radius:20px; padding:5px 8px; color:var(--muted); font:10px var(--mono); text-decoration:none; }
 .language-switch a:hover { color:var(--accent); }
 .language-switch a.active { background:var(--gold); color:#17130d; }
+
+.hero-video-play { display:none; }
+@media (max-width:760px) {
+  .hero-video-play { display:inline-flex; position:absolute; z-index:4; left:50%; bottom:12px; transform:translateX(-50%); align-items:center; justify-content:center; padding:11px 17px; border:1px solid rgba(226,185,116,.75); border-radius:999px; background:rgba(10,15,18,.88); color:#f5eddf; font:11px var(--mono); letter-spacing:.04em; cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,.32); }
+}
