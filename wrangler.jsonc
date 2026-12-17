@@ -10,5 +10,11 @@
   "vars": {
     "HF_ENV": "prod",
     "APP_SLUG": "khaled-abdalla-guide"
+  },
+  "previews": {
+    "vars": {
+      "HF_ENV": "preview",
+      "APP_SLUG": "khaled-abdalla-guide"
+    }
   }
 }
