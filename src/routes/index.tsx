@@ -204,6 +204,7 @@ function Index() {
   const [expandedTour, setExpandedTour] = useState<number | null>(null);
   const [galleryFilter, setGalleryFilter] = useState<"all"|"giza"|"alex"|"cairo">("all");
   const [lightbox, setLightbox] = useState<GalleryItem | null>(null);
+  const [videoStarted, setVideoStarted] = useState(false);
   const [bookingTour, setBookingTour] = useState("Giza Pyramids & Grand Egyptian Museum");
   const [bookingDate, setBookingDate] = useState("");
   const [bookingGuests, setBookingGuests] = useState("2");
@@ -236,23 +237,39 @@ function Index() {
     const video = document.querySelector<HTMLVideoElement>(".hero-video");
     const source = video?.querySelector<HTMLSourceElement>("source[data-src]");
     if (!video || !source) return;
-
-    // Load on phones too. iOS may block autoplay (for example in Low Power Mode),
-    // so expose native controls if the browser refuses the muted inline playback.
+    // On mobile, keep the poster as the first impression and wait for an explicit tap
+    // before downloading the 4+ MB video. Desktop retains muted autoplay.
+    if (window.matchMedia("(max-width: 760px)").matches) return;
     const src = source.dataset.src;
     if (!src) return;
     video.muted = true;
     video.playsInline = true;
-    video.preload = "metadata";
+    video.preload = "none";
     source.src = src;
     source.removeAttribute("data-src");
     const showControls = () => { video.controls = true; };
     video.addEventListener("error", showControls);
     video.load();
     void video.play().catch(showControls);
-
     return () => video.removeEventListener("error", showControls);
   }, []);
+
+  const playHeroVideo = () => {
+    const video = document.querySelector<HTMLVideoElement>(".hero-video");
+    const source = video?.querySelector<HTMLSourceElement>("source[data-src]");
+    if (!video || !source) return;
+    const src = source.dataset.src;
+    if (!src) return;
+    video.muted = true;
+    video.playsInline = true;
+    video.controls = true;
+    video.preload = "metadata";
+    source.src = src;
+    source.removeAttribute("data-src");
+    video.load();
+    setVideoStarted(true);
+    void video.play().catch(() => { video.controls = true; });
+  };
 
   useEffect(() => { if (!lightbox) return; const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setLightbox(null); }; window.addEventListener("keydown", onKeyDown); return () => window.removeEventListener("keydown", onKeyDown); }, [lightbox]);
 
@@ -282,7 +299,7 @@ function Index() {
           <p className="hero-description">{t.heroBody}</p>
           <a className="primary-link" href="#journeys">{t.explore}<span><ArrowUpRight size={18}/></span></a>
         </div>
-        <div className="hero-visual"><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><video className="hero-photo hero-video" autoPlay muted loop playsInline preload="none" poster="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Cairo_at_night_2025.jpg/960px-Cairo_at_night_2025.jpg" aria-label="Khaled Abdalla guiding visitors through Egypt"><source data-src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JdxSMywJqOgDmz8I2fI3w5YD5G/1d1be97c-4fba-40c5-a476-725ccacb50ca.mp4" type="video/mp4" /></video><div className="hero-index"><span>01 / 04</span><i/></div><div className="hero-caption">AN OPEN DOOR TO EGYPT</div></div>
+        <div className="hero-visual"><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><video className="hero-photo hero-video" autoPlay muted loop playsInline preload="none" poster="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Cairo_at_night_2025.jpg/960px-Cairo_at_night_2025.jpg" aria-label="Khaled Abdalla guiding visitors through Egypt"><source data-src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JdxSMywJqOgDmz8I2fI3w5YD5G/1d1be97c-4fba-40c5-a476-725ccacb50ca.mp4" type="video/mp4" /></video>{!videoStarted && <button type="button" className="hero-video-play" onClick={playHeroVideo}>{lang === "ar" ? "تشغيل الفيديو" : lang === "tr" ? "Videoyu oynat" : "Play intro video"}</button>}<div className="hero-index"><span>01 / 04</span><i/></div><div className="hero-caption">AN OPEN DOOR TO EGYPT</div></div>
         <a href="#about" className="scroll-cue"><span>{t.scroll}</span><ArrowDown size={16}/></a>
         <div className="hero-side-note">30° 02′ N&nbsp;&nbsp; 31° 14′ E</div>
       </section>
