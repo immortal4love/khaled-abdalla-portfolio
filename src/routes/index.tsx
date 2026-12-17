@@ -335,9 +335,13 @@ function Index() {
         </div>
         <article className="review-card reveal">
           <div className="review-card-top">
-            <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <span className="review-platform">OFFICIAL GUIDES</span>
+            <div className="review-rating">
+              <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <span className="review-rating-caption">FIVE-STAR GUEST REVIEW</span>
+            </div>
+            <span className="review-platform"><span className="review-platform-dot"/> SHARED ON OFFICIAL GUIDES</span>
           </div>
+          <div className="review-quote-mark" aria-hidden="true">“</div>
           <h3>Excellent Guide – Highly Recommended!</h3>
           <div className="review-quote">
             <p>We spent three wonderful days exploring Cairo and its surroundings with our guide, and we couldn't have asked for a better experience!</p>
@@ -348,7 +352,8 @@ function Index() {
           </div>
           <div className="review-card-footer">
             <span className="review-avatar" aria-hidden="true">C</span>
-            <div><strong>Christian Ludwig</strong><small>Official Guides</small></div>
+            <div><strong>Christian Ludwig</strong><small>Guest · Official Guides</small></div>
+            <span className="review-original-note">ORIGINAL GUEST WORDS</span>
           </div>
         </article>
       </section>
