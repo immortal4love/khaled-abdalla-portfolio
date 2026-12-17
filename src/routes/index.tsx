@@ -4,8 +4,8 @@ import { ArrowDown, ArrowUpRight, Compass, Globe2, Mail, Menu, MessageCircle, Mo
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Khaled Abdalla | Licensed Egypt Tour Guide — Turkish & English" },
-      { name: "description", content: "Explore the Giza Pyramids, Grand Egyptian Museum, Old Cairo and Alexandria with Khaled Abdalla, an Egypt-based Turkish- and English-speaking tour guide." },
+      { title: "Khaled Abdalla | Licensed Egypt Tour Guide" },
+      { name: "description", content: "Book a licensed Egypt tour guide in Turkish or English for Giza, the Grand Egyptian Museum, Old Cairo and Alexandria." },
       { property: "og:title", content: "Khaled Abdalla | Egypt Tour Guide" },
       { property: "og:description", content: "Private guided journeys through Giza, the Grand Egyptian Museum, Old Cairo and Alexandria in Turkish and English." },
     ],
