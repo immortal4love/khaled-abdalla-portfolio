@@ -354,7 +354,7 @@ function Index() {
       </section>
 
       <section className="profile-section section-pad">
-        <div className="profile-top reveal"><div><p className="eyebrow">05 / {t.profileLabel}</p><h2>{t.profileTitle}</h2></div><p>{t.profileText}</p></div>
+        <div className="profile-top reveal"><div><p className="eyebrow">06 / {t.profileLabel}</p><h2>{t.profileTitle}</h2></div><p>{t.profileText}</p></div>
         <div className="timeline">
           <div className="timeline-line"/>
           <article className="timeline-item reveal"><span className="timeline-dot"/><span className="timeline-date">2021 — 2025</span><h3>{t.timeline1}</h3><p>{t.timelineDate1}</p></article>
@@ -366,7 +366,7 @@ function Index() {
 
       <section className="booking-section section-pad" id="booking">
         <div className="booking-intro">
-          <p className="eyebrow">06 / {lang === "ar" ? "خطط لرحلتك" : lang === "tr" ? "YOLCULUĞUNUZU PLANLAYIN" : "PLAN YOUR VISIT"}</p>
+          <p className="eyebrow">07 / {lang === "ar" ? "خطط لرحلتك" : lang === "tr" ? "YOLCULUĞUNUZU PLANLAYIN" : "PLAN YOUR VISIT"}</p>
           <h2>{lang === "ar" ? "خلينا نرتب جولتك في مصر." : lang === "tr" ? "Mısır gezinizi birlikte planlayalım." : "Let’s shape your Egypt journey."}</h2>
           <p>{lang === "ar" ? "اختار تفاصيل مبدئية، وهتتبعت لي رسالة واتساب جاهزة نكمل من خلالها التخطيط." : lang === "tr" ? "İlk ayrıntıları seçin; planlamaya WhatsApp üzerinden devam edelim." : "Choose a few starting details and send them to me on WhatsApp. We’ll work out the rest together."}</p>
         </div>
