@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, Clock3, MapPin, MessageCircle } from "lucide-react";
+import { StructuredData } from "../components/StructuredData";
 
 type TourContent = {
   title: string;
@@ -99,7 +100,17 @@ function TurkishTourPage() {
     return <main className="journey-detail-page"><div className="journey-detail-wrap"><a href="/" className="journey-back"><ArrowLeft size={16}/> Ana sayfa</a><h1>Tur bulunamadı</h1><a href="/#journeys">Tüm turları inceleyin</a></div></main>;
   }
   const whatsappText = encodeURIComponent(`Merhaba Khaled, ${tour.title} ile ilgileniyorum. Gezi tarihim ve kişi sayısı hakkında bilgi paylaşmak istiyorum.`);
-  return <main className="journey-detail-page" lang="tr">
+  const structuredData = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": tour.title,
+    "description": tour.description,
+    "serviceType": "Özel rehberli tur",
+    "provider": { "@type": "Person", "name": "Khaled Abdalla", "jobTitle": "Lisanslı Turist Rehberi" },
+    "areaServed": { "@type": "Country", "name": "Egypt" },
+    "availableLanguage": ["Turkish", "English"]
+  });
+  return <main className="journey-detail-page" lang="tr"><StructuredData json={structuredData}/>
     <header className="journey-detail-header">
       <a href="/" className="journey-detail-brand">KHALED ABDALLA <small>MISIR TURİST REHBERİ</small></a>
       <div className="journey-detail-languages" aria-label="Dil seçimi">
@@ -136,6 +147,15 @@ function TurkishTourPage() {
         <ul className="journey-detail-highlights">
           {Object.entries(tours).filter(([key]) => key !== slug).map(([key, otherTour]) => <li key={key}><a href={`/tr/turlar/${key}`}>{otherTour.title}</a></li>)}
         </ul>
+      </section>
+      <section className="journey-detail-panel">
+        <h2>Özel Mısır Turu Hakkında Sık Sorulan Sorular</h2>
+        <h3>Giriş biletleri fiyata dahil mi?</h3>
+        <p>Biletlerin dahil olup olmadığı, seçilen programa ve size sunulan teklife göre netleştirilir. Rezervasyon öncesinde hangi girişlerin dahil olduğunu ve isteğe bağlı özel alanlar için ayrı bilet gerekip gerekmediğini açıkça konuşuruz.</p>
+        <h3>Gezi programı değiştirilebilir mi?</h3>
+        <p>Evet. İlgi alanlarınıza göre tempo ve ziyaret sırası; açılış saatleri, erişim koşulları ve günün trafik durumuna bağlı olarak birlikte planlanabilir.</p>
+        <h3>Türkçe konuşan lisanslı rehber eşliğinde gezebilir miyim?</h3>
+        <p>Evet. Khaled Abdalla, Mısır Turizm ve Eski Eserler Bakanlığı lisanslı turist rehberi ve Mısır Turist Rehberleri Sendikası üyesidir. Rehberlik hizmeti Türkçe ve İngilizce sunulur.</p>
       </section>
     </div>
   </main>;
