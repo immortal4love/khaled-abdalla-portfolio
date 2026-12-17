@@ -1,29 +1,37 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+const tourSlugs = ["giza", "old-cairo", "alexandria"];
+
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async ({ request }) => {
         const origin = new URL(request.url).origin;
         const today = new Date().toISOString().split("T")[0];
+        const urls = [
+          `  <url><loc>${origin}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>`,
+          ...tourSlugs.flatMap((slug) => {
+            const en = `${origin}/journeys/${slug}`;
+            const tr = `${origin}/tr/turlar/${slug}`;
+            return [
+              `  <url><loc>${en}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="tr" href="${tr}"/></url>`,
+              `  <url><loc>${tr}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority><xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="tr" href="${tr}"/></url>`
+            ];
+          })
+        ];
         const xml = [
           '<?xml version="1.0" encoding="UTF-8"?>',
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-          "  <url>",
-          `    <loc>${origin}/</loc>`,
-          `    <lastmod>${today}</lastmod>`,
-          "    <changefreq>weekly</changefreq>",
-          "    <priority>1.0</priority>",
-          "  </url>",
-          "</urlset>",
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+          ...urls,
+          '</urlset>'
         ].join("\n");
         return new Response(xml, {
           headers: {
             "Content-Type": "application/xml; charset=utf-8",
-            "Cache-Control": "public, max-age=3600",
-          },
+            "Cache-Control": "public, max-age=3600"
+          }
         });
-      },
-    },
-  },
+      }
+    }
+  }
 });
