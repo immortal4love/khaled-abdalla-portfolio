@@ -817,22 +817,42 @@ html, body, .portfolio {
 @media(max-width:640px){.credentials-strip{grid-template-columns:1fr;padding:20px 18px;gap:18px}.credentials-strip strong{font-size:15px}.credentials-strip small{font-size:11px}}
 
 
-/* Guest review — original wording preserved verbatim. */
-.reviews-section{position:relative;background:linear-gradient(145deg,#102b35 0%,#0b1c25 100%);overflow:hidden}
-.reviews-section:before{content:"";position:absolute;top:-180px;right:-120px;width:440px;height:440px;border:1px solid rgba(226,185,116,.12);border-radius:50%;box-shadow:0 0 0 38px rgba(226,185,116,.025),0 0 0 78px rgba(226,185,116,.018);pointer-events:none}
-.review-source-label{font:10px 'IBM Plex Mono',monospace;letter-spacing:.18em;color:#e2b974;border:1px solid rgba(226,185,116,.38);padding:10px 13px;white-space:nowrap}
-.review-card{position:relative;max-width:900px;margin:42px auto 0;padding:clamp(24px,4vw,48px);border:1px solid rgba(226,185,116,.28);background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.018));box-shadow:0 28px 70px rgba(0,0,0,.2)}
-.review-card-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}
-.review-stars{color:#e2b974;font-size:22px;letter-spacing:.18em}
-.review-platform{font:9px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#a9c8c1}
-.review-card h3{font:500 clamp(28px,4vw,42px)/1.1 'Cormorant Garamond','Cairo',serif;color:#f5eddf;margin:0 0 24px}
-.review-quote{display:grid;gap:15px}
-.review-quote p{margin:0;color:#d5ded9;font-size:15px;line-height:1.9}
-.review-card-footer{display:flex;align-items:center;gap:13px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(226,185,116,.2)}
-.review-avatar{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(226,185,116,.55);border-radius:50%;color:#e2b974;font:500 19px 'Cormorant Garamond',serif}
-.review-card-footer>div{display:grid;gap:4px}
-.review-card-footer strong{color:#f5eddf;font-size:14px}
-.review-card-footer small{color:#a9c8c1;font:9px 'IBM Plex Mono',monospace;letter-spacing:.13em;text-transform:uppercase}
+/* Guest review — refined editorial treatment; testimonial text remains verbatim. */
+.reviews-section{position:relative;isolation:isolate;background:radial-gradient(ellipse at 82% 18%,rgba(54,111,111,.22),transparent 38%),linear-gradient(145deg,#102b35 0%,#091b24 100%);overflow:hidden}
+.reviews-section:before{content:"";position:absolute;z-index:-1;top:-180px;right:-120px;width:440px;height:440px;border:1px solid rgba(226,185,116,.14);border-radius:50%;box-shadow:0 0 0 38px rgba(226,185,116,.03),0 0 0 78px rgba(226,185,116,.02);pointer-events:none}
+.reviews-section:after{content:"";position:absolute;z-index:-1;left:-170px;bottom:-240px;width:480px;height:480px;border:1px solid rgba(169,200,193,.09);border-radius:50%;box-shadow:0 0 0 42px rgba(169,200,193,.018);pointer-events:none}
+.review-source-label{display:inline-flex;align-items:center;gap:9px;font:10px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#e2b974;border:1px solid rgba(226,185,116,.42);padding:11px 14px;background:rgba(226,185,116,.045);white-space:nowrap}
+.review-card{position:relative;max-width:920px;margin:42px auto 0;padding:clamp(25px,5vw,54px);border:1px solid rgba(226,185,116,.32);background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.025));box-shadow:0 30px 85px rgba(0,0,0,.28);overflow:hidden}
+.review-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#e2b974,rgba(226,185,116,.08))}
+.review-card-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:25px;padding-bottom:20px;border-bottom:1px solid rgba(226,185,116,.16)}
+.review-rating{display:grid;gap:6px}
+.review-stars{color:#e2b974;font-size:23px;letter-spacing:.16em;line-height:1}
+.review-rating-caption{color:#a9c8c1;font:9px 'IBM Plex Mono',monospace;letter-spacing:.16em}
+.review-platform{display:inline-flex;align-items:center;gap:9px;color:#d9e4df;font:9px 'IBM Plex Mono',monospace;letter-spacing:.12em}
+.review-platform-dot{width:7px;height:7px;border-radius:50%;background:#79c3a5;box-shadow:0 0 0 4px rgba(121,195,165,.12)}
+.review-quote-mark{height:48px;color:rgba(226,185,116,.72);font:88px/.85 'Cormorant Garamond',serif}
+.review-card h3{position:relative;font:500 clamp(29px,4.4vw,46px)/1.08 'Cormorant Garamond','Cairo',serif;color:#f5eddf;margin:0 0 27px;max-width:740px}
+.review-quote{display:grid;gap:17px;max-width:790px}
+.review-quote p{margin:0;color:#dce5e0;font-size:15px;line-height:1.95;letter-spacing:.005em}
+.review-card-footer{display:flex;align-items:center;gap:13px;margin-top:32px;padding-top:23px;border-top:1px solid rgba(226,185,116,.2)}
+.review-avatar{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border:1px solid rgba(226,185,116,.65);border-radius:50%;background:rgba(226,185,116,.08);color:#e2b974;font:500 20px 'Cormorant Garamond',serif}
+.review-card-footer>div{display:grid;gap:5px}
+.review-card-footer strong{color:#f5eddf;font-size:14px;font-weight:600}
+.review-card-footer small{color:#a9c8c1;font:9px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+.review-original-note{margin-left:auto;color:rgba(226,185,116,.82);font:8px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-align:right}
 .is-rtl .review-card{text-align:right}
+.is-rtl .review-card:before{inset:0 0 0 auto}
 .is-rtl .review-card-footer{flex-direction:row-reverse}
-@media(max-width:600px){.review-source-label{font-size:8px;padding:8px}.review-card{margin-top:28px}.review-card-top{align-items:flex-start;flex-direction:column;gap:9px}.review-quote p{font-size:14px;line-height:1.85}}
+.is-rtl .review-original-note{margin-left:0;margin-right:auto;text-align:left}
+@media(max-width:600px){
+  .review-source-label{font-size:8px;padding:9px 10px}
+  .review-card{margin-top:28px;padding:24px 21px}
+  .review-card-top{align-items:flex-start;flex-direction:column;gap:13px}
+  .review-stars{font-size:21px}
+  .review-card h3{font-size:34px;line-height:1.08;margin-bottom:22px}
+  .review-quote{gap:14px}
+  .review-quote p{font-size:14px;line-height:1.85}
+  .review-card-footer{flex-wrap:wrap;gap:10px}
+  .review-original-note{width:100%;margin:8px 0 0;text-align:left}
+  .is-rtl .review-original-note{margin-right:0;text-align:right}
+}
