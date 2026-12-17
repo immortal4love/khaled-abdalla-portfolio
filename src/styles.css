@@ -815,3 +815,24 @@ html, body, .portfolio {
 .is-rtl .credentials-strip{border-left:1px solid rgba(91,220,190,.72);border-right:5px solid #54d6b4}
 .is-rtl .credentials-strip>div{flex-direction:row-reverse;text-align:right}
 @media(max-width:640px){.credentials-strip{grid-template-columns:1fr;padding:20px 18px;gap:18px}.credentials-strip strong{font-size:15px}.credentials-strip small{font-size:11px}}
+
+
+/* Guest review — original wording preserved verbatim. */
+.reviews-section{position:relative;background:linear-gradient(145deg,#102b35 0%,#0b1c25 100%);overflow:hidden}
+.reviews-section:before{content:"";position:absolute;top:-180px;right:-120px;width:440px;height:440px;border:1px solid rgba(226,185,116,.12);border-radius:50%;box-shadow:0 0 0 38px rgba(226,185,116,.025),0 0 0 78px rgba(226,185,116,.018);pointer-events:none}
+.review-source-label{font:10px 'IBM Plex Mono',monospace;letter-spacing:.18em;color:#e2b974;border:1px solid rgba(226,185,116,.38);padding:10px 13px;white-space:nowrap}
+.review-card{position:relative;max-width:900px;margin:42px auto 0;padding:clamp(24px,4vw,48px);border:1px solid rgba(226,185,116,.28);background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.018));box-shadow:0 28px 70px rgba(0,0,0,.2)}
+.review-card-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}
+.review-stars{color:#e2b974;font-size:22px;letter-spacing:.18em}
+.review-platform{font:9px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#a9c8c1}
+.review-card h3{font:500 clamp(28px,4vw,42px)/1.1 'Cormorant Garamond','Cairo',serif;color:#f5eddf;margin:0 0 24px}
+.review-quote{display:grid;gap:15px}
+.review-quote p{margin:0;color:#d5ded9;font-size:15px;line-height:1.9}
+.review-card-footer{display:flex;align-items:center;gap:13px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(226,185,116,.2)}
+.review-avatar{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(226,185,116,.55);border-radius:50%;color:#e2b974;font:500 19px 'Cormorant Garamond',serif}
+.review-card-footer>div{display:grid;gap:4px}
+.review-card-footer strong{color:#f5eddf;font-size:14px}
+.review-card-footer small{color:#a9c8c1;font:9px 'IBM Plex Mono',monospace;letter-spacing:.13em;text-transform:uppercase}
+.is-rtl .review-card{text-align:right}
+.is-rtl .review-card-footer{flex-direction:row-reverse}
+@media(max-width:600px){.review-source-label{font-size:8px;padding:8px}.review-card{margin-top:28px}.review-card-top{align-items:flex-start;flex-direction:column;gap:9px}.review-quote p{font-size:14px;line-height:1.85}}
