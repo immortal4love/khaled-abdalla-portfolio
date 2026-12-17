@@ -18,7 +18,7 @@ type Lang = "en" | "ar" | "tr";
 
 const copy = {
   en: {
-    navAbout: "About", navTours: "Journeys", navStories: "Field notes", navGallery: "Gallery", navContact: "Contact",
+    navAbout: "About", navTours: "Journeys", navStories: "Field notes", navGallery: "Gallery", navReviews: "Guest Reviews", navContact: "Contact",
     eyebrow: "EGYPT · TURKISH & ENGLISH", heroLine1: "Egypt, told", heroLine2: "with a human touch.",
     heroBody: "Explore the stories, places and people behind Egypt’s remarkable history — with a guide who makes every stop feel personal.",
     explore: "Explore the journeys", scroll: "SCROLL TO BEGIN", introLabel: "YOUR GUIDE IN EGYPT",
@@ -46,7 +46,7 @@ const copy = {
     facts: "THE WAY I WORK", fact1: "Clear, natural explanations", fact2: "Flexible pace and thoughtful planning", fact3: "A personal connection to every place",
   },
   ar: {
-    navAbout: "نبذة عني", navTours: "الجولات", navStories: "من الميدان", navGallery: "معرض الصور", navContact: "تواصل",
+    navAbout: "نبذة عني", navTours: "الجولات", navStories: "من الميدان", navGallery: "معرض الصور", navReviews: "آراء الضيوف", navContact: "تواصل",
     eyebrow: "مصر · التركية والإنجليزية", heroLine1: "اكتشف مصر", heroLine2: "بحكاية إنسانية.",
     heroBody: "تعرف على تاريخ مصر وأماكنها وناسها من خلال جولات تجمع بين المعلومة الواضحة والتجربة الشخصية.",
     explore: "اكتشف الجولات", scroll: "انزل لتبدأ الرحلة", introLabel: "مرشدك في مصر",
@@ -74,7 +74,7 @@ const copy = {
     facts: "طريقتي في العمل", fact1: "شرح واضح وطبيعي", fact2: "إيقاع مرن وتنظيم باهتمام", fact3: "تواصل شخصي مع كل مكان",
   },
   tr: {
-    navAbout: "Hakkımda", navTours: "Turlar", navStories: "Sahadan notlar", navGallery: "Galeri", navContact: "İletişim",
+    navAbout: "Hakkımda", navTours: "Turlar", navStories: "Sahadan notlar", navGallery: "Galeri", navReviews: "Misafir Yorumları", navContact: "İletişim",
     eyebrow: "MISIR · TÜRKÇE & İNGİLİZCE", heroLine1: "Mısır’ı", heroLine2: "insan hikâyeleriyle keşfedin.",
     heroBody: "Mısır’ın tarihini, mekânlarını ve insanlarını; samimi anlatım ve kişisel bir deneyimle keşfedin.",
     explore: "Yolculukları keşfet", scroll: "BAŞLAMAK İÇİN KAYDIR", introLabel: "MISIR’DA REHBERİNİZ",
@@ -230,7 +230,7 @@ function Index() {
   useEffect(() => { if (!lightbox) return; const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setLightbox(null); }; window.addEventListener("keydown", onKeyDown); return () => window.removeEventListener("keydown", onKeyDown); }, [lightbox]);
 
   const closeMenu = () => setMenuOpen(false);
-  const links: [string, string][] = [ ["#about", t.navAbout], ["#journeys", t.navTours], ["#field-notes", t.navStories], ["#gallery", t.navGallery], ["#contact", t.navContact] ];
+  const links: [string, string][] = [ ["#about", t.navAbout], ["#journeys", t.navTours], ["#field-notes", t.navStories], ["#gallery", t.navGallery], ["#reviews", t.navReviews], ["#contact", t.navContact] ];
 
   return (
     <main className={`portfolio ${rtl ? "is-rtl" : ""}`}>
@@ -324,6 +324,34 @@ function Index() {
         <p className="gallery-note">{lang==="ar"?"الصور مرتبطة بصفحاتها الأصلية على ويكيميديا كومنز، وتظهر بيانات المصور والترخيص في صفحة المصدر.":"Images are served from Wikimedia Commons. Open each source page for photographer and licence details."} <a href="https://commons.wikimedia.org/" target="_blank" rel="noreferrer">Wikimedia Commons ↗</a></p>
       </section>
       {lightbox && <div className="gallery-lightbox" role="dialog" aria-modal="true" aria-label={lightbox[lang]} onClick={()=>setLightbox(null)}><button className="lightbox-close" onClick={()=>setLightbox(null)} aria-label="Close">×</button><img src={lightbox.src} alt={lightbox[lang]} onClick={(event)=>event.stopPropagation()}/><div className="lightbox-caption"><strong>{lightbox[lang]}</strong><a href={lightbox.source} target="_blank" rel="noreferrer" onClick={(event)=>event.stopPropagation()}>{lang==="ar"?"المصدر والترخيص":lang==="tr"?"Kaynak ve lisans":"Source & licence"} ↗</a></div></div>}
+
+      <section className="reviews-section section-pad" id="reviews">
+        <div className="section-heading reveal">
+          <div>
+            <p className="eyebrow">05 / {lang === "ar" ? "آراء الضيوف" : lang === "tr" ? "MİSAFİR YORUMLARI" : "GUEST REVIEWS"}</p>
+            <h2>{lang === "ar" ? "تجارب حقيقية من ضيوفنا." : lang === "tr" ? "Misafirlerimizin deneyimleri." : "Kind words from our guests."}</h2>
+          </div>
+          <span className="review-source-label">OFFICIAL GUIDES</span>
+        </div>
+        <article className="review-card reveal">
+          <div className="review-card-top">
+            <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <span className="review-platform">OFFICIAL GUIDES</span>
+          </div>
+          <h3>Excellent Guide – Highly Recommended!</h3>
+          <div className="review-quote">
+            <p>We spent three wonderful days exploring Cairo and its surroundings with our guide, and we couldn't have asked for a better experience!</p>
+            <p>He was always punctual, extremely knowledgeable, and shared fascinating insights into Egyptian history and culture. Everything was perfectly organized and ran smoothly throughout our trip.</p>
+            <p>What we appreciated most was his flexibility and willingness to adapt the itinerary to our interests and pace. We never felt rushed and could really enjoy every place we visited.</p>
+            <p>On top of that, he was friendly, professional, and genuinely passionate about his work.</p>
+            <p>A fantastic experience from start to finish. We would absolutely recommend him to anyone visiting Cairo!</p>
+          </div>
+          <div className="review-card-footer">
+            <span className="review-avatar" aria-hidden="true">C</span>
+            <div><strong>Christian Ludwig</strong><small>Official Guides</small></div>
+          </div>
+        </article>
+      </section>
 
       <section className="profile-section section-pad">
         <div className="profile-top reveal"><div><p className="eyebrow">05 / {t.profileLabel}</p><h2>{t.profileTitle}</h2></div><p>{t.profileText}</p></div>
