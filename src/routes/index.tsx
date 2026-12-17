@@ -231,16 +231,22 @@ function Index() {
     const video = document.querySelector<HTMLVideoElement>(".hero-video");
     const source = video?.querySelector<HTMLSourceElement>("source[data-src]");
     if (!video || !source) return;
-    // Keep the lightweight poster on phones; load the large hero video only on wider screens.
-    if (window.matchMedia("(max-width: 767px)").matches) return;
-    const timer = window.setTimeout(() => {
-      const src = source.dataset.src;
-      if (!src) return;
-      source.src = src;
-      video.load();
-      void video.play().catch(() => {});
-    }, 1500);
-    return () => window.clearTimeout(timer);
+
+    // Load on phones too. iOS may block autoplay (for example in Low Power Mode),
+    // so expose native controls if the browser refuses the muted inline playback.
+    const src = source.dataset.src;
+    if (!src) return;
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    source.src = src;
+    source.removeAttribute("data-src");
+    const showControls = () => { video.controls = true; };
+    video.addEventListener("error", showControls);
+    video.load();
+    void video.play().catch(showControls);
+
+    return () => video.removeEventListener("error", showControls);
   }, []);
 
   useEffect(() => { if (!lightbox) return; const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setLightbox(null); }; window.addEventListener("keydown", onKeyDown); return () => window.removeEventListener("keydown", onKeyDown); }, [lightbox]);
