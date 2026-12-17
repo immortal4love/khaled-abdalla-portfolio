@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, ArrowUpRight, Clock3, MapPin, MessageCircle } from "lucide-react";
+import { StructuredData } from "../components/StructuredData";
 
 type Lang = "en" | "ar" | "tr";
 type Stop = { time: string; en: string; ar: string; tr: string };
@@ -131,7 +132,17 @@ function JourneyPage() {
   if (!tour) return <main className="journey-detail-page"><div className="journey-detail-wrap"><a href="/" className="journey-back"><ArrowLeft size={16}/> Home</a><h1>Journey not found</h1><a href="/#journeys">Explore all journeys</a></div></main>;
   const rtl = lang === "ar";
   const whatsappText = encodeURIComponent("Hello Khaled, I’m interested in the " + tour.title.en + ". Please share availability and details.");
-  return <main className={`journey-detail-page ${rtl ? "is-rtl" : ""}`} dir={rtl ? "rtl" : "ltr"}>
+  const structuredData = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": tour.title.en,
+    "description": tour.intro.en,
+    "serviceType": "Private guided tour",
+    "provider": { "@type": "Person", "name": "Khaled Abdalla", "jobTitle": "Licensed Tour Guide" },
+    "areaServed": { "@type": "Country", "name": "Egypt" },
+    "availableLanguage": ["English", "Turkish"]
+  });
+  return <main className={`journey-detail-page ${rtl ? "is-rtl" : ""}`} dir={rtl ? "rtl" : "ltr"}><StructuredData json={structuredData}/>
     <header className="journey-detail-header">
       <a href="/" className="journey-detail-brand">KHALED ABDALLA <small>EGYPT TOUR GUIDE</small></a>
       <div className="journey-detail-languages" aria-label="Choose language">
@@ -157,6 +168,23 @@ function JourneyPage() {
       <section className="journey-detail-cta">
         <p>{lang==="ar"?"هل ترغب في حجز هذه الجولة؟ أرسل لي تاريخ زيارتك وعدد الأشخاص وسأرد عليك بالتفاصيل المتاحة.":lang==="tr"?"Bu turla ilgileniyor musunuz? Ziyaret tarihinizi ve kişi sayısını gönderin; uygunluk ve ayrıntılar için size dönüş yapayım.":"Interested in this journey? Send your travel date and group size, and I’ll get back to you with availability and details."}</p>
         <a href={`https://wa.me/201501835003?text=${whatsappText}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/>{lang==="ar"?"استفسر عبر واتساب":lang==="tr"?"WhatsApp’tan bilgi alın":"Enquire on WhatsApp"}<ArrowUpRight size={17}/></a>
+      </section>
+      <section className="journey-detail-panel">
+        <h2>Planning your private Egypt tour</h2>
+        <h3>Are entrance tickets included?</h3>
+        <p>Ticket arrangements depend on the exact itinerary and quotation. Before confirming, we will clarify which site tickets are included and whether any optional interior access requires a separate ticket.</p>
+        <h3>Can the itinerary be adjusted?</h3>
+        <p>Yes. The pace and order can be discussed around your interests, opening hours, access conditions and traffic on the day.</p>
+        <h3>Can I book a Turkish-speaking guide?</h3>
+        <p>Yes. Guiding is available in Turkish and English. Khaled is licensed by Egypt’s Ministry of Tourism and Antiquities and is a member of the Egyptian Tour Guides Syndicate.</p>
+      </section>
+      <section className="journey-detail-panel">
+        <h2>Explore other private tours in Egypt</h2>
+        <ul className="journey-detail-highlights">
+          <li><a href="/journeys/giza">Giza Pyramids & Grand Egyptian Museum</a></li>
+          <li><a href="/journeys/old-cairo">Saladin Citadel & Old Cairo</a></li>
+          <li><a href="/journeys/alexandria">Alexandria day trip from Cairo</a></li>
+        </ul>
       </section>
     </div>
   </main>;
