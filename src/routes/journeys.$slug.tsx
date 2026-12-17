@@ -114,7 +114,11 @@ export const Route = createFileRoute("/journeys/$slug")({
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" }
       ],
-      links: [{ rel: "canonical", href: canonical }]
+      links: [
+        { rel: "canonical", href: canonical },
+        { rel: "alternate", hrefLang: "en", href: canonical },
+        { rel: "alternate", hrefLang: "tr", href: `https://khaled-abdalla-portfolio.immortal4love4.workers.dev/tr/turlar/${params.slug}` }
+      ]
     };
   },
   component: JourneyPage,
