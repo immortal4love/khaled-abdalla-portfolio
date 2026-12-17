@@ -776,8 +776,8 @@ html, body, .portfolio {
 
 
 /* Persistent WhatsApp booking action */
-.floating-whatsapp{position:fixed;z-index:1200;right:24px;bottom:24px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 19px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:#168b68;color:#fff;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.01em;box-shadow:0 12px 32px rgba(0,0,0,.32),0 0 0 4px rgba(22,139,104,.13);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
-.floating-whatsapp:hover{background:#117653;transform:translateY(-3px);box-shadow:0 16px 38px rgba(0,0,0,.38),0 0 0 5px rgba(22,139,104,.18)}
+.floating-whatsapp{position:fixed;z-index:1200;right:24px;bottom:24px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 19px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:#117653;color:#fff;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.01em;box-shadow:0 12px 32px rgba(0,0,0,.32),0 0 0 4px rgba(22,139,104,.13);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.floating-whatsapp:hover{background:#0b6b4f;transform:translateY(-3px);box-shadow:0 16px 38px rgba(0,0,0,.38),0 0 0 5px rgba(22,139,104,.18)}
 .floating-whatsapp:focus-visible{outline:3px solid #e2b974;outline-offset:4px}
 .floating-whatsapp svg{flex:none}
 .is-rtl .floating-whatsapp{right:auto;left:24px}
