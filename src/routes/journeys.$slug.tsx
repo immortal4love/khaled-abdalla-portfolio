@@ -97,11 +97,29 @@ const tours: Record<string,Tour> = {
 export const Route = createFileRoute("/journeys/$slug")({
   head: ({ params }) => {
     const tour = tours[params.slug];
-    return { meta: [
-      { title: tour ? tour.title.en + " | Khaled Abdalla" : "Journey | Khaled Abdalla" },
-      { name: "description", content: tour ? tour.intro.en : "Explore private guided journeys in Egypt with Khaled Abdalla." },
-      { property: "og:type", content: "website" }
-    ]};
+    const descriptions: Record<string, string> = {
+      giza: "Explore the Giza Pyramids and Grand Egyptian Museum with licensed guide Khaled Abdalla in Turkish or English. Discover the Sphinx and ancient Egypt.",
+      "old-cairo": "Explore Old Cairo and Saladin Citadel with licensed guide Khaled Abdalla. Visit the Hanging Church, Ben Ezra Synagogue and Amr ibn al-As Mosque.",
+      alexandria: "Take a private Alexandria day trip from Cairo with licensed guide Khaled Abdalla. Visit Kom El Shoqafa, Bibliotheca Alexandrina and Qaitbay Citadel."
+    };
+    const description = descriptions[params.slug] ?? "Explore private guided journeys in Egypt with licensed tour guide Khaled Abdalla.";
+    const title = tour ? tour.title.en + " | Khaled Abdalla" : "Journey | Khaled Abdalla";
+    const canonical = "https://khaled-abdalla-portfolio.immortal4love4.workers.dev/journeys/" + params.slug;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" }
+      ],
+      links: [
+        { rel: "canonical", href: canonical },
+        { rel: "alternate", hrefLang: "en", href: canonical },
+        { rel: "alternate", hrefLang: "tr", href: `https://khaled-abdalla-portfolio.immortal4love4.workers.dev/tr/turlar/${params.slug}` }
+      ]
+    };
   },
   component: JourneyPage,
 });

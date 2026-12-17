@@ -4,8 +4,8 @@ import { ArrowDown, ArrowUpRight, Compass, Globe2, Mail, Menu, MessageCircle, Mo
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Khaled Abdalla | Licensed Egypt Tour Guide — Turkish & English" },
-      { name: "description", content: "Explore the Giza Pyramids, Grand Egyptian Museum, Old Cairo and Alexandria with Khaled Abdalla, an Egypt-based Turkish- and English-speaking tour guide." },
+      { title: "Khaled Abdalla | Licensed Egypt Tour Guide" },
+      { name: "description", content: "Book a licensed Egypt tour guide in Turkish or English for Giza, the Grand Egyptian Museum, Old Cairo and Alexandria." },
       { property: "og:title", content: "Khaled Abdalla | Egypt Tour Guide" },
       { property: "og:description", content: "Private guided journeys through Giza, the Grand Egyptian Museum, Old Cairo and Alexandria in Turkish and English." },
     ],
@@ -23,7 +23,7 @@ const copy = {
     heroBody: "Explore the stories, places and people behind Egypt’s remarkable history — with a guide who makes every stop feel personal.",
     explore: "Explore the journeys", scroll: "SCROLL TO BEGIN", introLabel: "YOUR GUIDE IN EGYPT",
     aboutTitle: "More than places. A connection to the story.",
-    aboutText: "I’m Khaled Abdalla, an Egypt-based tour guide working in Turkish and English. Having lived in Istanbul for 12 years, I understand how to make visitors feel at ease while discovering a new culture. My approach is simple: clear stories, thoughtful pacing and a genuine human connection.",
+    aboutText: "I’m Khaled Abdalla, an Egypt-based tour guide working in Turkish and English. Having lived in Istanbul for 12 years, I understand how to make visitors feel at ease while discovering a new culture. I’m licensed by Egypt’s Ministry of Tourism and Antiquities and a member of the Egyptian Tour Guides Syndicate. My approach is simple: clear stories, thoughtful pacing and a genuine human connection.",
     aboutText2: "My background in tourism, hospitality and operations helps me look after both the details and the bigger picture — so you can focus on enjoying Egypt.",
     years: "12 years in Istanbul", languages: "Turkish & English", education: "Tourism & Hotels · 2005",
     journeyLabel: "CHOOSE YOUR WAY THROUGH EGYPT", journeyTitle: "Journeys shaped around you.", journeyText: "From the first pyramids to the lively streets of Cairo, explore Egypt at a pace that leaves room for questions, discoveries and unexpected moments.",
@@ -51,7 +51,7 @@ const copy = {
     heroBody: "تعرف على تاريخ مصر وأماكنها وناسها من خلال جولات تجمع بين المعلومة الواضحة والتجربة الشخصية.",
     explore: "اكتشف الجولات", scroll: "انزل لتبدأ الرحلة", introLabel: "مرشدك في مصر",
     aboutTitle: "مش مجرد أماكن... دي حكايات وروابط إنسانية.",
-    aboutText: "أنا خالد عبد الله، مرشد سياحي في مصر، وبقدم الجولات باللغتين التركية والإنجليزية. عشت في إسطنبول 12 سنة، وده خلاني أفهم طبيعة الزائر التركي وأهمية إنه يحس بالراحة وهو بيكتشف ثقافة جديدة. أسلوبي بسيط: شرح واضح، ووقت مناسب، وتواصل إنساني حقيقي.",
+    aboutText: "أنا خالد عبد الله، مرشد سياحي في مصر، وبقدم الجولات باللغتين التركية والإنجليزية. عشت في إسطنبول 12 سنة، وده خلاني أفهم طبيعة الزائر التركي وأهمية إنه يحس بالراحة وهو بيكتشف ثقافة جديدة. أحمل ترخيص مزاولة الإرشاد السياحي من وزارة السياحة والآثار المصرية، وأنا عضو بنقابة المرشدين السياحيين. أسلوبي بسيط: شرح واضح، ووقت مناسب، وتواصل إنساني حقيقي.",
     aboutText2: "خلفيتي في السياحة والضيافة وإدارة العمليات بتساعدني أهتم بالتفاصيل وبالصورة الكبيرة في نفس الوقت، علشان تركز أنت على الاستمتاع بمصر.",
     years: "12 سنة في إسطنبول", languages: "التركية والإنجليزية", education: "كلية السياحة والفنادق · 2005",
     journeyLabel: "اختار طريقك لاكتشاف مصر", journeyTitle: "رحلات تتشكل على ذوقك.", journeyText: "من الأهرامات إلى شوارع القاهرة النابضة بالحياة، نكتشف مصر بإيقاع يسمح بالأسئلة والتفاصيل واللحظات غير المتوقعة.",
@@ -79,7 +79,7 @@ const copy = {
     heroBody: "Mısır’ın tarihini, mekânlarını ve insanlarını; samimi anlatım ve kişisel bir deneyimle keşfedin.",
     explore: "Yolculukları keşfet", scroll: "BAŞLAMAK İÇİN KAYDIR", introLabel: "MISIR’DA REHBERİNİZ",
     aboutTitle: "Sadece yerler değil, hikâyeler ve bağlar.",
-    aboutText: "Ben Khaled Abdalla. Mısır’da Türkçe ve İngilizce turlar düzenleyen bir tur rehberiyim. İstanbul’da 12 yıl yaşadım. Bu deneyim, Türk misafirlerin kendilerini rahat hissetmelerinin ve yeni bir kültürü kendi ritimlerinde keşfetmelerinin ne kadar önemli olduğunu öğretti. Anlatımım sade: anlaşılır bilgiler, doğru tempo ve samimi iletişim.",
+    aboutText: "Ben Khaled Abdalla. Mısır’da Türkçe ve İngilizce turlar düzenleyen bir tur rehberiyim. İstanbul’da 12 yıl yaşadım. Bu deneyim, Türk misafirlerin kendilerini rahat hissetmelerinin ve yeni bir kültürü kendi ritimlerinde keşfetmelerinin ne kadar önemli olduğunu öğretti. Mısır Turizm ve Eski Eserler Bakanlığı tarafından lisanslı bir turist rehberiyim ve Mısır Turist Rehberleri Sendikası üyesiyim. Anlatımım sade: anlaşılır bilgiler, doğru tempo ve samimi iletişim.",
     aboutText2: "Turizm, konaklama ve operasyon alanındaki geçmişim sayesinde hem ayrıntılarla hem de büyük resimle ilgileniyorum; böylece siz Mısır’ın keyfini çıkarabilirsiniz.",
     years: "İstanbul’da 12 yıl", languages: "Türkçe ve İngilizce", education: "Turizm ve Otelcilik · 2005",
     journeyLabel: "MISIR’DA KENDİ YOLUNUZU SEÇİN", journeyTitle: "Size göre şekillenen yolculuklar.", journeyText: "Piramitlerden Kahire’nin hareketli sokaklarına kadar Mısır’ı; sorulara, keşiflere ve beklenmedik anlara yer bırakan bir tempoyla keşfedin.",
@@ -227,6 +227,22 @@ function Index() {
     return () => { reveal.disconnect(); window.removeEventListener("scroll", update); };
   }, [lang, rtl]);
 
+  useEffect(() => {
+    const video = document.querySelector<HTMLVideoElement>(".hero-video");
+    const source = video?.querySelector<HTMLSourceElement>("source[data-src]");
+    if (!video || !source) return;
+    // Keep the lightweight poster on phones; load the large hero video only on wider screens.
+    if (window.matchMedia("(max-width: 767px)").matches) return;
+    const timer = window.setTimeout(() => {
+      const src = source.dataset.src;
+      if (!src) return;
+      source.src = src;
+      video.load();
+      void video.play().catch(() => {});
+    }, 1500);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   useEffect(() => { if (!lightbox) return; const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setLightbox(null); }; window.addEventListener("keydown", onKeyDown); return () => window.removeEventListener("keydown", onKeyDown); }, [lightbox]);
 
   const closeMenu = () => setMenuOpen(false);
@@ -236,7 +252,7 @@ function Index() {
     <main className={`portfolio ${rtl ? "is-rtl" : ""}`}>
       <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} />
       <header className="site-header">
-        <a href="#top" className="brand" aria-label="Khaled Abdalla home"><Mark/><span><strong>KHALED ABDALLA</strong><small>EGYPT TOUR GUIDE</small></span></a>
+        <a href="#top" className="brand"><Mark/><span><strong>KHALED ABDALLA</strong><small>EGYPT TOUR GUIDE</small></span></a>
         <nav className="desktop-nav" aria-label="Main navigation">{links.map(([href, label]) => <a href={href} key={href}>{label}</a>)}</nav>
         <div className="header-actions">
           <div className="language-switch" aria-label="Choose language">
@@ -255,7 +271,7 @@ function Index() {
           <p className="hero-description">{t.heroBody}</p>
           <a className="primary-link" href="#journeys">{t.explore}<span><ArrowUpRight size={18}/></span></a>
         </div>
-        <div className="hero-visual"><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><video className="hero-photo hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://upload.wikimedia.org/wikipedia/commons/a/a2/Cairo_at_night_2025.jpg" aria-label="Khaled Abdalla guiding visitors through Egypt"><source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JdxSMywJqOgDmz8I2fI3w5YD5G/1d1be97c-4fba-40c5-a476-725ccacb50ca.mp4" type="video/mp4" /></video><div className="hero-index"><span>01 / 04</span><i/></div><div className="hero-caption">AN OPEN DOOR TO EGYPT</div></div>
+        <div className="hero-visual"><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><video className="hero-photo hero-video" autoPlay muted loop playsInline preload="none" poster="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Cairo_at_night_2025.jpg/960px-Cairo_at_night_2025.jpg" aria-label="Khaled Abdalla guiding visitors through Egypt"><source data-src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JdxSMywJqOgDmz8I2fI3w5YD5G/1d1be97c-4fba-40c5-a476-725ccacb50ca.mp4" type="video/mp4" /></video><div className="hero-index"><span>01 / 04</span><i/></div><div className="hero-caption">AN OPEN DOOR TO EGYPT</div></div>
         <a href="#about" className="scroll-cue"><span>{t.scroll}</span><ArrowDown size={16}/></a>
         <div className="hero-side-note">30° 02′ N&nbsp;&nbsp; 31° 14′ E</div>
       </section>
@@ -286,7 +302,7 @@ function Index() {
             const expanded = expandedTour === index;
             return <article className="journey-card reveal" key={tour.title}>
               <div className="journey-art"><img className="journey-photo" loading="lazy" decoding="async" src={tour.image} alt={tour.alt} /><span className="card-number">0{index + 1}</span></div>
-              <div className="journey-info"><div><h3>{tour.title}</h3><p>{tour.desc}</p></div><a href={`/journeys/${["giza","old-cairo","alexandria"][index]}`} aria-label={tour.title}><ArrowUpRight/></a></div>
+              <div className="journey-info"><div><h3>{tour.title}</h3><p>{tour.desc}</p></div><a href={lang === "tr" ? `/tr/turlar/${["giza","old-cairo","alexandria"][index]}` : `/journeys/${["giza","old-cairo","alexandria"][index]}`} aria-label={tour.title}><ArrowUpRight/></a></div>
               <button className="tour-toggle" type="button" aria-expanded={expanded} onClick={() => setExpandedTour(expanded ? null : index)}>{expanded ? (lang === "ar" ? "إخفاء تفاصيل الرحلة" : lang === "tr" ? "Programı gizle" : "Hide itinerary") : (lang === "ar" ? "اكتشف البرنامج وخطة الزيارة" : lang === "tr" ? "Programı ve gezi planını inceleyin" : "Explore tour & itinerary")}<span>{expanded ? "−" : "+"}</span></button>
               {expanded && <div className="journey-details">
                 <p className="tour-overview">{details.overview}</p>
@@ -298,6 +314,12 @@ function Index() {
             </article>;
           })}
         </div>
+        <nav className="turkish-tour-links" aria-label="Turkish private tour pages">
+          <span>Türkçe özel turlar:</span>
+          <a href="/tr/turlar/giza">Gize Piramitleri ve Büyük Mısır Müzesi</a>
+          <a href="/tr/turlar/old-cairo">Eski Kahire ve Selahaddin Kalesi</a>
+          <a href="/tr/turlar/alexandria">İskenderiye özel turu</a>
+        </nav>
       </section>
 
       <section className="field-section section-pad" id="field-notes">
@@ -433,7 +455,7 @@ function Index() {
       <section className="contact-section section-pad" id="contact">
         <div className="contact-ornament"><img src="/images/gem-facade.jpg" loading="lazy" decoding="async" alt="" /></div>
         <div className="contact-methods">
-  <a href="tel:+201501835003" className="contact-link contact-phone" aria-label="Call Khaled Abdalla">
+  <a href="tel:+201501835003" className="contact-link contact-phone">
     <Phone size={18} />
     <span className="contact-detail">+20 150 183 5003</span>
   </a>
@@ -466,7 +488,6 @@ function Index() {
         href={`https://wa.me/201501835003?text=${encodeURIComponent(lang === "ar" ? "مرحباً خالد، أرغب في الاستفسار عن جولة خاصة في مصر." : lang === "tr" ? "Merhaba Khaled, Mısır'da özel bir tur hakkında bilgi almak istiyorum." : "Hello Khaled, I’d like to ask about a private tour in Egypt.")}`}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={lang === "ar" ? "راسلني على واتساب" : lang === "tr" ? "WhatsApp'tan yazın" : "Chat with me on WhatsApp"}
       >
         <MessageCircle size={21} />
         <span>{lang === "ar" ? "راسلني على واتساب" : lang === "tr" ? "WhatsApp'tan yazın" : "Chat on WhatsApp"}</span>
