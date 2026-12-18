@@ -68,6 +68,31 @@ const tours: Record<string, TourContent> = {
   }
 };
 
+
+const tourEditorial: Record<string, { title: string; paragraphs: string[] }> = {
+  giza: {
+    title: "Gize Piramitleri ve Büyük Mısır Müzesi’ni rehberle keşfedin",
+    paragraphs: [
+      "Gize Platosu yalnızca fotoğraf çekilecek bir yer değildir. Gezi sırasında bölgeyi kraliyet mezarlık kompleksi olarak ele alıyor; üç büyük piramidi karşılaştırıyor ve yapımlarının arkasındaki insanları, planlamayı ve inançları konuşuyoruz. Büyük Sfenks ve Vadi Tapınağı ziyareti de anıtları daha geniş arkeolojik bağlamları içinde anlamanıza yardımcı olur.",
+      "Büyük Mısır Müzesi’nde amaç bütün salonları aceleyle dolaşmak değil, seçilmiş eserleri ve onların hikâyelerini anlamaktır. Müze rotası, ziyaret günündeki erişim ve açılış koşullarına göre belirlenir. Genel alan giriş bileti, piramidin içine giriş ve özel ziyaret biletleri farklı olabilir; teklifimizde hangi biletlerin dahil olduğu açıkça belirtilir."
+    ]
+  },
+  "old-cairo": {
+    title: "Lisanslı rehber eşliğinde Eski Kahire’nin tarihini keşfedin",
+    paragraphs: [
+      "Eski Kahire, Mısır tarihinin farklı dönemleri ve topluluklarıyla bağlantılı önemli yapıları bir araya getirir. Fustat’taki Amr bin As Camii, erken İslam dönemi Kahire’sini tanıtır. Kıpti bölgesindeki Asma Kilise ve çevredeki tarihi yapılar, Mısır’daki Hristiyan topluluklarının tarihini anlamak için önemli duraklardır. Ben Ezra Sinagogu ise bölgenin Yahudi mirasına ışık tutar.",
+      "Gezi, Selahaddin Kalesi’nde devam eder. Kavalalı Mehmet Ali Paşa Camii ve yüksek konumu, Kahire’nin sonraki dönemlerini ve değişen şehir siluetini anlatmak için iyi bir başlangıçtır. İbadet, restorasyon veya resmi ziyaret saatleri nedeniyle bazı dini yapıların erişim koşulları değişebilir; bu nedenle ziyaret sırası gezi tarihindeki koşullara göre netleştirilir."
+    ]
+  },
+  alexandria: {
+    title: "Kahire’den İskenderiye’ye özel günübirlik gezi",
+    paragraphs: [
+      "İskenderiye, Akdeniz kıyısındaki konumu ve Mısır, Yunan ve Roma geçmişiyle kendine özgü bir şehirdir. Kom el-Şukafa Yeraltı Mezarları’nda farklı sanat geleneklerinin nasıl birleştiğini görebilirsiniz. Bibliotheca Alexandrina ise modern kültür hayatını tanıtırken şehrin ünlü antik kütüphanesiyle de bağlantı kurmanızı sağlar.",
+      "Programda, antik İskenderiye Feneri’nin tarihi alanıyla ilişkilendirilen sahildeki Kayıtbay Kalesi de bulunur. Kahire’den İskenderiye’ye günübirlik gezi uzun bir yolculuk içerdiği için hareket saati, trafik ve ziyaret noktalarının açılış koşulları önemlidir. Gerçekçi yol süreleri dikkate alınır ve kesin program seçilen tarihe göre teyit edilir."
+    ]
+  }
+};
+
 export const Route = createFileRoute("/tr/turlar/$slug")({
   head: ({ params }) => {
     const tour = tours[params.slug];
@@ -133,6 +158,10 @@ function TurkishTourPage() {
         <h2>Önerilen Gezi Programı</h2>
         <div className="journey-detail-timeline">{tour.itinerary.map(stop => <article key={stop.time}><time>{stop.time}</time><p>{stop.detail}</p></article>)}</div>
         <p className="journey-detail-note">{tour.note}</p>
+      </section>
+      <section className="journey-detail-panel">
+        <h2>{tourEditorial[slug]?.title}</h2>
+        {tourEditorial[slug]?.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
       </section>
       <section className="journey-detail-cta">
         <p>Bu özel turla ilgileniyor musunuz? Ziyaret tarihinizi ve kişi sayısını WhatsApp üzerinden gönderin; uygunluk ve tur ayrıntıları için size dönüş yapayım.</p>
