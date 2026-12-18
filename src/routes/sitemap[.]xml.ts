@@ -8,8 +8,11 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async ({ request }) => {
         const origin = new URL(request.url).origin;
         const today = new Date().toISOString().split("T")[0];
+        const homeEn = `${origin}/`;
+        const homeTr = `${origin}/tr`;
         const urls = [
-          `  <url><loc>${origin}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>`,
+          `  <url><loc>${homeEn}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority><xhtml:link rel="alternate" hreflang="en" href="${homeEn}"/><xhtml:link rel="alternate" hreflang="tr" href="${homeTr}"/><xhtml:link rel="alternate" hreflang="x-default" href="${homeEn}"/></url>`,
+          `  <url><loc>${homeTr}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority><xhtml:link rel="alternate" hreflang="en" href="${homeEn}"/><xhtml:link rel="alternate" hreflang="tr" href="${homeTr}"/><xhtml:link rel="alternate" hreflang="x-default" href="${homeEn}"/></url>`,
           ...tourSlugs.flatMap((slug) => {
             const en = `${origin}/journeys/${slug}`;
             const tr = `${origin}/tr/turlar/${slug}`;
