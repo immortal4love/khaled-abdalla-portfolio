@@ -163,7 +163,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   const pathname = useRouter().state.location.pathname;
-  const documentLanguage = pathname.startsWith("/tr/") ? "tr" : "en";
+  const documentLanguage = pathname === "/tr" || pathname.startsWith("/tr/") ? "tr" : "en";
   return (
     <html lang={documentLanguage} data-theme="default-dark" style={{ colorScheme: "dark" }}>
       {/* Marketplace apps are permanently dark: data-theme is pinned on <html>
