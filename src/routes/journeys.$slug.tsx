@@ -144,6 +144,7 @@ export const Route = createFileRoute("/journeys/$slug")({
         { rel: "canonical", href: canonical },
         { rel: "alternate", hrefLang: "en", href: canonical },
         { rel: "alternate", hrefLang: "tr", href: `https://khaled-abdalla-portfolio.immortal4love4.workers.dev/tr/turlar/${params.slug}` },
+        { rel: "alternate", hrefLang: "x-default", href: canonical },
       ]
     };
   },
@@ -159,13 +160,24 @@ function JourneyPage() {
   const whatsappText = encodeURIComponent("Hello Khaled, I’m interested in the " + tour.title.en + ". Please share availability and details.");
   const structuredData = JSON.stringify({
     "@context": "https://schema.org",
-    "@type": "Service",
-    "name": tour.title.en,
-    "description": tour.intro.en,
-    "serviceType": "Private guided tour",
-    "provider": { "@type": "Person", "name": "Khaled Abdalla", "jobTitle": "Licensed Tour Guide" },
-    "areaServed": { "@type": "Country", "name": "Egypt" },
-    "availableLanguage": ["English", "Turkish"]
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": tour.title.en,
+        "description": tour.intro.en,
+        "serviceType": "Private guided tour",
+        "provider": { "@type": "Person", "name": "Khaled Abdalla", "jobTitle": "Licensed Tour Guide" },
+        "areaServed": { "@type": "Country", "name": "Egypt" },
+        "availableLanguage": ["English", "Turkish"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://khaled-abdalla-portfolio.immortal4love4.workers.dev/" },
+          { "@type": "ListItem", "position": 2, "name": tour.title.en, "item": `https://khaled-abdalla-portfolio.immortal4love4.workers.dev/journeys/${slug}` }
+        ]
+      }
+    ]
   });
   return <main className={`journey-detail-page ${rtl ? "is-rtl" : ""}`} dir={rtl ? "rtl" : "ltr"}><StructuredData json={structuredData}/>
     <header className="journey-detail-header">
