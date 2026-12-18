@@ -58,9 +58,9 @@ function TurkishHome() {
       </section>
       <section className="journey-detail-panel">
         <h2>Özel Mısır turları</h2>
-        <p><a href="/tr/turlar/giza"><strong>Gize Piramitleri ve Büyük Mısır Müzesi:</strong></a> Büyük Piramit, Sfenks ve müzenin önemli eserlerini rehber eşliğinde keşfedin. <a href="/tr/turlar/giza">Gize özel tur ayrıntıları</a>.</p>
-        <p><a href="/tr/turlar/old-cairo"><strong>Eski Kahire ve Selahaddin Kalesi:</strong></a> Amr bin As Camii, Asma Kilise, Ben Ezra Sinagogu ve tarihi kaleyi tanıyın.</p>
-        <p><a href="/tr/turlar/alexandria"><strong>İskenderiye günübirlik turu:</strong></a> Kom el-Şukafa, İskenderiye Kütüphanesi ve Kayıtbay Kalesi'ni görün.</p>
+        <p><a href="/journeys/giza"><strong>Gize Piramitleri ve Büyük Mısır Müzesi:</strong></a> Büyük Piramit, Sfenks ve müzenin önemli eserlerini rehber eşliğinde keşfedin. <a href="/journeys/giza">Gize özel tur ayrıntıları</a>.</p>
+        <p><a href="/journeys/old-cairo"><strong>Eski Kahire ve Selahaddin Kalesi:</strong></a> Amr bin As Camii, Asma Kilise, Ben Ezra Sinagogu ve tarihi kaleyi tanıyın.</p>
+        <p><a href="/journeys/alexandria"><strong>İskenderiye günübirlik turu:</strong></a> Kom el-Şukafa, İskenderiye Kütüphanesi ve Kayıtbay Kalesi'ni görün.</p>
       </section>
       <section className="journey-detail-panel">
         <h2>Kahire özel tur nasıl planlanır?</h2>
