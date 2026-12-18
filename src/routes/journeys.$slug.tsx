@@ -95,6 +95,31 @@ const tours: Record<string,Tour> = {
   }
 };
 
+
+const tourEditorial: Record<string, { title: string; paragraphs: string[] }> = {
+  giza: {
+    title: "A guided visit to the Giza Pyramids and Grand Egyptian Museum",
+    paragraphs: [
+      "The Giza Plateau is more than a photo stop. During the visit, we look at the landscape as a royal funerary complex, compare the three main pyramids and discuss the people, planning and beliefs behind their construction. The route also includes the Great Sphinx and the Valley Temple, where the monuments can be understood in their wider archaeological setting.",
+      "At the Grand Egyptian Museum, the visit focuses on selected objects and the stories that make them meaningful, rather than rushing through every gallery. The exact museum route depends on access and opening arrangements on the day. Standard site admission, entry inside a pyramid and any special ticket are different items, so the quotation will state clearly what is included."
+    ]
+  },
+  "old-cairo": {
+    title: "Explore the layers of Old Cairo with a licensed guide",
+    paragraphs: [
+      "Old Cairo brings together places connected with different communities and periods of Egyptian history. At Fustat, the Mosque of Amr ibn al-As introduces the early Islamic city. In the Coptic area, the Hanging Church and nearby heritage sites offer a way to discuss the history of Egypt’s Christian communities. Ben Ezra Synagogue adds another important chapter to the story of the area.",
+      "The visit continues to the Saladin Citadel, where the Mosque of Muhammad Ali and the elevated views help explain Cairo’s later history and changing skyline. Religious-site access can be affected by worship, conservation work or official opening arrangements, so the final order is confirmed around the conditions on your travel date."
+    ]
+  },
+  alexandria: {
+    title: "A private day trip from Cairo to Alexandria",
+    paragraphs: [
+      "Alexandria has a distinct character shaped by its Mediterranean setting and its Egyptian, Greek and Roman past. At the Catacombs of Kom El Shoqafa, visitors can see how artistic traditions met in the city. Bibliotheca Alexandrina provides a modern cultural perspective and an opportunity to connect the city’s present identity with its famous ancient library.",
+      "The route also includes Qaitbay Citadel on the waterfront, a landmark associated with the historic site of the ancient Lighthouse. Because Alexandria is a full-day excursion from Cairo, departure time, traffic and the opening arrangements of each attraction matter. The itinerary is planned with realistic travel time, and the final schedule is confirmed for the selected date."
+    ]
+  }
+};
+
 export const Route = createFileRoute("/journeys/$slug")({
   head: ({ params }) => {
     const tour = tours[params.slug];
@@ -165,6 +190,10 @@ function JourneyPage() {
         <p className="journey-detail-note">{tour.note[lang]}</p>
       </section>
 
+      <section className="journey-detail-panel">
+        <h2>{tourEditorial[slug]?.title}</h2>
+        {tourEditorial[slug]?.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+      </section>
       <section className="journey-detail-cta">
         <p>{lang==="ar"?"هل ترغب في حجز هذه الجولة؟ أرسل لي تاريخ زيارتك وعدد الأشخاص وسأرد عليك بالتفاصيل المتاحة.":lang==="tr"?"Bu turla ilgileniyor musunuz? Ziyaret tarihinizi ve kişi sayısını gönderin; uygunluk ve ayrıntılar için size dönüş yapayım.":"Interested in this journey? Send your travel date and group size, and I’ll get back to you with availability and details."}</p>
         <a href={`https://wa.me/201501835003?text=${whatsappText}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/>{lang==="ar"?"استفسر عبر واتساب":lang==="tr"?"WhatsApp’tan bilgi alın":"Enquire on WhatsApp"}<ArrowUpRight size={17}/></a>
