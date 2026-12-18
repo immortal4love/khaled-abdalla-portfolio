@@ -111,7 +111,8 @@ export const Route = createFileRoute("/tr/turlar/$slug")({
       links: [
         { rel: "canonical", href: canonical },
         { rel: "alternate", hrefLang: "tr", href: canonical },
-        { rel: "alternate", hrefLang: "en", href: `https://khaled-abdalla-portfolio.immortal4love4.workers.dev/journeys/${params.slug}` }
+        { rel: "alternate", hrefLang: "en", href: `https://khaled-abdalla-portfolio.immortal4love4.workers.dev/journeys/${params.slug}` },
+        { rel: "alternate", hrefLang: "x-default", href: `https://khaled-abdalla-portfolio.immortal4love4.workers.dev/journeys/${params.slug}` }
       ]
     };
   },
@@ -127,21 +128,32 @@ function TurkishTourPage() {
   const whatsappText = encodeURIComponent(`Merhaba Khaled, ${tour.title} ile ilgileniyorum. Gezi tarihim ve kişi sayısı hakkında bilgi paylaşmak istiyorum.`);
   const structuredData = JSON.stringify({
     "@context": "https://schema.org",
-    "@type": "Service",
-    "name": tour.title,
-    "description": tour.description,
-    "serviceType": "Özel rehberli tur",
-    "provider": { "@type": "Person", "name": "Khaled Abdalla", "jobTitle": "Lisanslı Turist Rehberi" },
-    "areaServed": { "@type": "Country", "name": "Egypt" },
-    "availableLanguage": ["Turkish", "English"]
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": tour.title,
+        "description": tour.description,
+        "serviceType": "Özel rehberli tur",
+        "provider": { "@type": "Person", "name": "Khaled Abdalla", "jobTitle": "Lisanslı Turist Rehberi" },
+        "areaServed": { "@type": "Country", "name": "Egypt" },
+        "availableLanguage": ["Turkish", "English"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://khaled-abdalla-portfolio.immortal4love4.workers.dev/tr" },
+          { "@type": "ListItem", "position": 2, "name": tour.title, "item": `https://khaled-abdalla-portfolio.immortal4love4.workers.dev/tr/turlar/${slug}` }
+        ]
+      }
+    ]
   });
   return <main className="journey-detail-page" lang="tr"><StructuredData json={structuredData}/>
     <header className="journey-detail-header">
-      <a href="/" className="journey-detail-brand">KHALED ABDALLA <small>MISIR TURİST REHBERİ</small></a>
+      <a href="/tr" className="journey-detail-brand">KHALED ABDALLA <small>MISIR TURİST REHBERİ</small></a>
       <div className="journey-detail-languages" aria-label="Dil seçimi">
         <a className="active" href={`/tr/turlar/${slug}`}>TR</a>
         <a href={`/journeys/${slug}`}>EN</a>
-        <a href="/">AR / Ana sayfa</a>
+        <a href="/tr">Ana sayfa</a>
       </div>
     </header>
     <div className="journey-detail-wrap">
