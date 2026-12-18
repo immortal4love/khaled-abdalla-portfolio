@@ -66,9 +66,21 @@ function TurkishHome() {
         <h2>Kahire özel tur nasıl planlanır?</h2>
         <p>Gezi tarihinizi, kişi sayısını ve görmek istediğiniz yerleri paylaşın. Programı ziyaret saatlerine, ulaşım koşullarına ve ilgi alanlarınıza göre birlikte netleştirelim. Giriş biletleri, ulaşım ve diğer hizmetlerin fiyata dahil olup olmadığı rezervasyon öncesinde açıkça belirtilir.</p>
         <h3>Rehberlik hangi dillerde sunuluyor?</h3>
-        <p>Türkçe ve İngilizce rehberlik hizmeti sunuyorum.</p>
+        <p>Türkçe ve İngilizce rehberlik hizmeti sunuyorum. İstanbul'da 12 yıl yaşamış olmam, Türk misafirlerin kültürel beklentilerini ve iletişim ihtiyaçlarını daha iyi anlamama yardımcı oluyor.</p>
         <h3>Tur rezervasyonu nasıl yapılır?</h3>
         <p>WhatsApp üzerinden tarih, kişi sayısı ve tur tercihinizi gönderin. Bu ilk mesaj bir rezervasyon onayı değildir; uygunluk ve tüm ayrıntılar birlikte teyit edilir.</p>
+      </section>
+      <section className="journey-detail-panel">
+        <h2>Mısır'da hangi özel turları planlayabiliriz?</h2>
+        <p><strong>Gize ve Büyük Mısır Müzesi:</strong> Piramitler, Büyük Sfenks ve müzenin koleksiyonunu tek günlük bir programda keşfedebilirsiniz. Ziyaret sırası ve müzede kalma süresi seyahat tarihinize göre düzenlenir.</p>
+        <p><strong>Eski Kahire:</strong> Amr bin As Camii, Kıpti Kahire, Asma Kilise ve Ben Ezra Sinagogu gibi farklı dönemlere ait miras alanlarını bir araya getiren kültür rotası.</p>
+        <p><strong>İskenderiye:</strong> Kom el-Şukafa Yeraltı Mezarları, İskenderiye Kütüphanesi ve Kayıtbay Kalesi'ni kapsayan, Kahire'den günübirlik planlanabilen gezi.</p>
+        <p>Bu rotaların her biri için ziyaret süresi, ulaşım ve durak sırası önceden konuşulur. İsterseniz ilgi alanlarınıza göre birden fazla bölgeyi birleştiren özel bir program da hazırlayabiliriz.</p>
+      </section>
+      <section className="journey-detail-panel">
+        <h2>Tur ücretine neler dahildir?</h2>
+        <p>Her turun kapsamı ve fiyatı, seçilen programa göre ayrı ayrı belirlenir. Rehberlik, özel araç ve transferler, müze veya ören yeri giriş biletleri ve yemekler aynı şey değildir; teklif hazırlanırken hangilerinin dahil olduğu açıkça yazılır. Piramitlerin iç bölümleri gibi isteğe bağlı ziyaretler için ayrıca bilet gerekebilir.</p>
+        <p>En doğru teklif için ziyaret tarihinizi, kişi sayısını ve görmek istediğiniz yerleri paylaşmanız yeterlidir. Böylece gereksiz masraf veya sonradan sürpriz yaşamadan programı netleştirebiliriz.</p>
       </section>
       <section className="journey-detail-cta">
         <p>Mısır seyahatiniz için özel tur planlamak ister misiniz? Bana tarih ve kişi sayısını gönderin.</p>
