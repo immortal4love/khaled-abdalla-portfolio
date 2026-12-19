@@ -294,7 +294,7 @@ function Index() {
         <nav className="desktop-nav" aria-label="Main navigation">{links.map(([href, label]) => <a href={href} key={href}>{label}</a>)}</nav>
         <div className="header-actions">
           <div className="language-switch" aria-label="Choose language">
-            {(["en", "tr", "ar"] as Lang[]).map((l) => l === "tr" ? <a key={l} href="/tr" className={lang === l ? "active" : ""} aria-label="Türkçe">TR</a> : <button key={l} onClick={() => setLang(l)} className={lang === l ? "active" : ""} aria-pressed={lang === l}>{l.toUpperCase()}</button>)}
+            {(["en", "tr", "ar"] as Lang[]).map((l) => <button key={l} onClick={() => setLang(l)} className={lang === l ? "active" : ""} aria-label={l === "tr" ? "Türkçe" : l === "ar" ? "العربية" : "English"} aria-pressed={lang === l}>{l.toUpperCase()}</button>)}
           </div>
           <a href="#booking" className="header-cta">{t.bookingCta}<ArrowUpRight size={15}/></a>
           <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? t.close : t.menu} aria-expanded={menuOpen} aria-controls="mobile-navigation">{menuOpen ? <X/> : <Menu/>}</button>
