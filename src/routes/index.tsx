@@ -319,7 +319,7 @@ function Index() {
         <div className="about-grid about-grid-profile">
           <div className="about-heading reveal"><p className="eyebrow">{t.navAbout.toUpperCase()}</p><h2>{t.aboutTitle}</h2><div className="about-stamp"><Compass size={24}/><span>GUIDED BY<br/>CURIOSITY</span></div></div>
           <div className="about-copy reveal"><p>{t.aboutText}</p><p>{t.aboutText2}</p><div className="about-facts"><div><strong>12</strong><span>{t.years}</span></div><div><strong>02</strong><span>{t.languages}</span></div><div><strong>’05</strong><span>{t.education}</span></div></div></div>
-          <figure className="guide-portrait reveal"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JdxSMywJqOgDmz8I2fI3w5YD5G/284f21b3-9c33-4e34-8118-47230b980746.jpg" alt="Khaled Abdalla, Egypt tour guide" loading="lazy" decoding="async"/><figcaption><span>KHALED ABDALLA</span><small>YOUR GUIDE IN EGYPT · TURKISH & ENGLISH</small></figcaption></figure>
+          <figure className="guide-portrait reveal"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JdxSMywJqOgDmz8I2fI3w5YD5G/69b1ee1a-4df1-4c26-b1e0-730e20aadacb.webp" alt="Khaled Abdalla, Egypt tour guide" loading="lazy" decoding="async"/><figcaption><span>KHALED ABDALLA</span><small>YOUR GUIDE IN EGYPT · TURKISH & ENGLISH</small></figcaption></figure>
         </div>
         <div className="fact-strip reveal"><span>{t.facts}</span><p><i/> {t.fact1}</p><p><i/> {t.fact2}</p><p><i/> {t.fact3}</p></div>
         <div className="credentials-strip reveal">
