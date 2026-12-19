@@ -332,7 +332,7 @@ function Index() {
         <div className="section-heading reveal"><div><p className="eyebrow">02 / {t.journeyLabel}</p><h2>{t.journeyTitle}</h2></div><p>{t.journeyText}</p></div>
         <div className="journey-grid">
           {[
-            { title: t.cairo, desc: t.cairoDesc, image: "https://upload.wikimedia.org/wikipedia/commons/1/10/The_Great_Pyramid_%26_The_Pyramid_of_Khafre_with_the_Great_Sphinx_in_the_foreground.jpg", alt: "The Great Sphinx in the foreground with the Great Pyramid of Khufu and the Pyramid of Khafre behind it" },
+            { title: t.cairo, desc: t.cairoDesc, image: "https://images.pexels.com/photos/30207881/pexels-photo-30207881.jpeg?cs=srgb&dl=pexels-noor-din-36749271-30207881.jpg&fm=jpg", alt: "Wide view of the Giza Pyramids and the Great Sphinx together" },
             { title: t.islamic, desc: t.islamicDesc, image: "/images/old-cairo-street.jpg", alt: "Historic Cairo and its heritage sites" },
             { title: t.luxor, desc: t.luxorDesc, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Citadel_of_Qaitbay%2C_Alexandria%2C_Egypt.jpg/1280px-Citadel_of_Qaitbay%2C_Alexandria%2C_Egypt.jpg", alt: "Qaitbay Citadel in Alexandria, Egypt" },
           ].map((tour, index) => {
