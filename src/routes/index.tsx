@@ -435,6 +435,42 @@ function Index() {
             <span className="review-original-note">ORIGINAL GUEST WORDS</span>
           </div>
         </article>
+        <article className="review-card reveal">
+          <div className="review-card-top">
+            <div className="review-rating">
+              <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <span className="review-rating-caption">FIVE-STAR GUEST REVIEW</span>
+            </div>
+            <span className="review-platform"><span className="review-platform-dot"/> GUEST REVIEW</span>
+          </div>
+          <div className="review-quote-mark" aria-hidden="true">“</div>
+          <div className="review-quote">
+            <p>His Turkish was excellent, and he was extremely helpful, kind and friendly throughout the tour. He was very knowledgeable, honest and trustworthy. He also helped us with many things beyond the tour, which we truly appreciated. He made us feel comfortable and made our experience in Cairo even more enjoyable. We highly recommend him!</p>
+          </div>
+          <div className="review-card-footer">
+            <span className="review-avatar" aria-hidden="true">Z</span>
+            <div><strong>Zehra</strong><small>Guest · 06 Dec 2026</small></div>
+            <span className="review-original-note">ORIGINAL GUEST WORDS</span>
+          </div>
+        </article>
+        <article className="review-card reveal">
+          <div className="review-card-top">
+            <div className="review-rating">
+              <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <span className="review-rating-caption">FIVE-STAR GUEST REVIEW</span>
+            </div>
+            <span className="review-platform"><span className="review-platform-dot"/> VERIFIED BOOKING</span>
+          </div>
+          <div className="review-quote-mark" aria-hidden="true">“</div>
+          <div className="review-quote">
+            <p>Khaled Taha is an outstanding tour guide! His friendly, warm, and professional attitude, combined with his extensive knowledge and excellent organization, made our trip truly unforgettable. He was always helpful, attentive, and reliable. We highly recommend him to anyone visiting Egypt. Thank you, Khaled, for an amazing experience!</p>
+          </div>
+          <div className="review-card-footer">
+            <span className="review-avatar" aria-hidden="true">D</span>
+            <div><strong>Devrim Acar</strong><small>Verified Booking · 29 Dec 2026</small></div>
+            <span className="review-original-note">ORIGINAL GUEST WORDS</span>
+          </div>
+        </article>
       </section>
 
       <section className="profile-section section-pad">
