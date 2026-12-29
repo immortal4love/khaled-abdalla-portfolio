@@ -471,6 +471,24 @@ function Index() {
             <span className="review-original-note">ORIGINAL GUEST WORDS</span>
           </div>
         </article>
+        <article className="review-card reveal">
+          <div className="review-card-top">
+            <div className="review-rating">
+              <div className="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <span className="review-rating-caption">FIVE-STAR GUEST REVIEW</span>
+            </div>
+            <span className="review-platform"><span className="review-platform-dot"/> VERIFIED BOOKING</span>
+          </div>
+          <div className="review-quote-mark" aria-hidden="true">“</div>
+          <div className="review-quote">
+            <p>We have travelled and do travel all over the world. We think Khaled was the best and most informed guide we have ever had. We had 3 days together and are now good friends. I would highly recommend Khaled. His driver Besit is such a nice person and in the madness of Cairo traffic a very good and safe driver. Also he knows the best local restaurants. Andy</p>
+          </div>
+          <div className="review-card-footer">
+            <span className="review-avatar" aria-hidden="true">A</span>
+            <div><strong>Andrew Cox</strong><small>Verified Booking · 23 Dec 2026</small></div>
+            <span className="review-original-note">ORIGINAL GUEST WORDS</span>
+          </div>
+        </article>
       </section>
 
       <section className="profile-section section-pad">
